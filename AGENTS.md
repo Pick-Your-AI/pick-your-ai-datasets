@@ -32,3 +32,31 @@ Run the four commands in `README.md#validate` and report actual results.
 Edit `planning/project-backlog.json`, then run `python3 scripts/render_docs.py`. Never hand-edit generated files.
 
 Use a `contrib/` branch and a pull request. An agent or bot review is analysis, not the required approval from someone other than the author. Do not bypass review, rulesets or required checks.
+
+## Automated review
+
+Pullfrog reviews every pull request and every new issue in this repo, running
+`deepseek-v4.1-flash-fast` through the Coral Bricks gateway. Two workflows:
+`.github/workflows/pullfrog-review.yml` for pull requests and
+`.github/workflows/pullfrog-issue-review.yml` for issues. Both post as `pullfrog[bot]`.
+
+**Both reviewers are advisory.** Neither is a required check and neither blocks a merge.
+Their threads still get resolved, but nobody waits on them and nobody has to act on a
+finding.
+
+Add the `no-review` label to a pull request or an issue to skip it. Pullfrog reviews a
+pull request once, when it opens or becomes ready for review, so pushing a fix does not
+trigger another round.
+
+### Handling review feedback
+
+1. Poll the pull request for new reviewer comments.
+2. For each finding, decide whether it is real and in scope. Fix it if so. If it is not,
+   say why in a reply (wrong, out of scope, or already handled) and move on.
+3. Commit the fix and push.
+4. Reply on the thread naming what changed (for example `fixed in <sha>`), or give the
+   reason you are declining, then resolve the thread either way.
+
+On issues, Pullfrog posts at most one comment, and only when something would change what
+a maintainer does next. Most issues get no comment at all. It never labels, closes or
+edits an issue, so there is nothing to resolve there.
