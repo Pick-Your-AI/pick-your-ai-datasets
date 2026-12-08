@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import planlib  # noqa: E402
+import reviewlib  # noqa: E402
 import schemalib  # noqa: E402
 
 PROPOSALS = 'catalog/proposals'
@@ -28,15 +29,20 @@ EMAIL = re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}')
 PHONE = re.compile(r'(?<![\w.-])(?:\+\d{1,3}[ .-]?)?(?:\(\d{2,4}\)[ .-]?)?\d{3,4}[ .-]\d{3,4}(?:[ .-]\d{2,4})?(?![\w.-])')
 
 
+def redact_contacts(message: str) -> str:
+    """Keep field diagnostics without echoing values matched by the contact heuristic."""
+    return PHONE.sub('[redacted contact]', EMAIL.sub('[redacted contact]', message))
+
+
 def personal_data(value, at='$'):
     hits = []
     if isinstance(value, dict):
         for key, item in value.items():
-            hits += personal_data(item, f'{at}.{key}')
+            hits += personal_data(item, redact_contacts(f'{at}.{key}'))
     elif isinstance(value, list):
         for n, item in enumerate(value):
             hits += personal_data(item, f'{at}[{n}]')
-    elif isinstance(value, str) and not value.startswith('https://') and (EMAIL.search(value) or PHONE.search(value)):
+    elif isinstance(value, str) and (EMAIL.search(value) or PHONE.search(value)):
         hits.append(at)
     return hits
 
@@ -123,10 +129,8 @@ def validate_records(records: dict, today: dt.date, publication: bool, expect_sy
             need(withdrawal['source_id'], 'withdrawal')
             if sources.get(withdrawal['source_id'], {}).get('role') != 'notice':
                 errors.append(p + 'withdrawal must cite an authoritative notice source')
-        accepted = {r['kind'] for r in record['reviews'] if r['decision'] == 'accepted' and r['reviewer'] != record['proposed_by']}
-        for r in record['reviews']:
-            if r['reviewer'] == record['proposed_by'] and r['decision'] == 'accepted':
-                errors.append(p + f'self-review cannot accept the {r["kind"]} review')
+        accepted, review_errors = reviewlib.record_reviews(record['reviews'], record['proposed_by'], today)
+        errors.extend(p + error for error in review_errors)
         gated = state in PUBLISHABLE or publication
         if gated:
             if publication and state != 'published' and state != 'eligible':
@@ -143,8 +147,9 @@ def validate_records(records: dict, today: dt.date, publication: bool, expect_sy
             for kind in ('rights', 'editorial', 'evidence'):
                 if kind not in accepted:
                     errors.append(p + f'publication requires an independent accepted {kind} review')
-        if personal_data(record):
-            errors.append(p + 'possible personal contact data at ' + ', '.join(personal_data(record)))
+        contact_paths = personal_data(record)
+        if contact_paths:
+            errors.append(p + 'possible personal contact data at ' + ', '.join(contact_paths))
     graph = {}
     for record in records.values():
         for rel in record['relationships']:
@@ -154,7 +159,7 @@ def validate_records(records: dict, today: dt.date, publication: bool, expect_sy
     cycle = planlib.topological_cycle(graph)
     if cycle:
         errors.append('relationships: lineage cycle ' + ' -> '.join(cycle))
-    return errors
+    return [redact_contacts(error) for error in errors]
 
 
 def load_records(root: Path, directory: str):
@@ -185,7 +190,7 @@ def validate(root: Path, publication=False, today=None):
             errors += validate_records(records, today, publication and directory == PROPOSALS, synthetic, root)
         stats[directory] = len(records)
     errors += material_errors(root)
-    return sorted(set(errors)), stats
+    return sorted({redact_contacts(error) for error in errors}), stats
 
 
 def material_errors(root: Path) -> list[str]:

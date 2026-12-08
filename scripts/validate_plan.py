@@ -12,6 +12,7 @@ writes to GitHub. Differing live Project values are reported as triage, not erro
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import subprocess
 import sys
@@ -19,7 +20,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import planlib  # noqa: E402
+import reviewlib  # noqa: E402
 import schemalib  # noqa: E402
+from reviewlib import is_automation_account  # noqa: E402,F401; preserve the existing import API
 
 FILES = {
     'planning/project-backlog.json': 'planning-backlog',
@@ -31,24 +34,6 @@ FILES = {
 ORG_REPOSITORIES = {'Pick-Your-AI/' + name for name in (
     'pick-your-ai-research', 'pick-your-ai-catalog-pipeline', 'pick-your-ai-applications', 'pick-your-ai-papers',
     'pick-your-ai-website', 'pick-your-ai-datasets', 'pick-your-ai-android', 'pick-your-ai-apple')}
-
-# GitHub assigns App logins a "[bot]" suffix; the other patterns are conventions this repository
-# also treats as automation. AGENTS.md: an agent or bot review is analysis, not the required
-# approval from someone other than the author, so an automation account cannot accept a decision.
-AUTOMATION_LOGINS = frozenset({'github-actions', 'dependabot', 'renovate', 'github-actions[bot]'})
-AUTOMATION_SUFFIXES = ('[bot]', '-bot', '_bot', '.bot', '-automation', '-agent')
-AUTOMATION_PREFIXES = ('bot-', 'bot_', 'automation-')
-
-
-def is_automation_account(login: str) -> bool:
-    """True when a login names an automation account rather than a person."""
-    name = login.strip().lower()
-    if not name:
-        return False
-    return (name in AUTOMATION_LOGINS
-            or name.endswith(AUTOMATION_SUFFIXES)
-            or name.startswith(AUTOMATION_PREFIXES))
-
 
 def load(root: Path):
     docs, problems = {}, []
@@ -180,12 +165,7 @@ def validate_related(docs: dict) -> list[str]:
     if len({d['id'] for d in decisions}) != len(decisions):
         errors.append('decisions: duplicate decision ID')
     for d in decisions:
-        if d['status'] == 'accepted' and (not d['accepted_by'] or not d['accepted_on'] or d['accepted_by'] == d['proposed_by']):
-            errors.append(f'{d["id"]}: acceptance requires a different, dated acceptor')
-        if d['status'] == 'proposed' and (d['accepted_by'] or d['accepted_on']):
-            errors.append(f'{d["id"]}: a proposed decision cannot record acceptance')
-        if d['accepted_by'] and is_automation_account(d['accepted_by']):
-            errors.append(f'{d["id"]}: an automation account cannot accept a decision ({d["accepted_by"]})')
+        errors.extend(reviewlib.decision_errors(d, dt.date.today()))
     manifest = docs['planning/release-manifest.json']
     expected = {t: sum(i['record_type'] == t for i in items) for t in planlib.RECORD_TYPES}
     expected.update(tasks=sum(len(i['tasks']) for i in items), subtasks=sum(len(t['subtasks']) for i in items for t in i['tasks']),
