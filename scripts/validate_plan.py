@@ -107,6 +107,8 @@ def validate_backlog(backlog: dict) -> list[str]:
                 if sub['id'] != f'{task["id"]}.S{m}':
                     errors.append(f'{task["id"]}: subtask {sub["id"]} is out of sequence')
             for step in [task, *task['subtasks']]:
+                if not step['title'].strip():
+                    errors.append(f'{step["id"]}: title must contain non-whitespace text')
                 if step['id'] in seen_steps or step['id'] in by_id:
                     errors.append(step['id'] + ': duplicate task identity')
                 seen_steps.add(step['id'])
@@ -177,6 +179,10 @@ def validate_related(docs: dict) -> list[str]:
         if row['accepted_records'] > row['candidate_records']:
             errors.append(f'{row["id"]}: accepted records exceed candidates')
     decisions = docs['planning/decision-register.json']['decisions']
+    for decision in decisions:
+        for index, evidence in enumerate(decision['evidence']):
+            if not evidence.strip():
+                errors.append(f'{decision["id"]}: evidence[{index}] must contain non-whitespace text')
     if len({d['id'] for d in decisions}) != len(decisions):
         errors.append('decisions: duplicate decision ID')
     for d in decisions:
