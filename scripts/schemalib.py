@@ -7,12 +7,29 @@ than the validator actually is. Remote references are never resolved.
 from __future__ import annotations
 
 import datetime as dt
+import urllib.parse
 import re
 
 SUPPORTED = {'$schema', '$id', 'title', 'description', 'type', 'properties', 'required',
              'additionalProperties', 'items', 'enum', 'const', 'pattern', 'minLength', 'maxLength',
              'minItems', 'uniqueItems', 'minimum', 'anyOf', 'format', '$defs', '$ref'}
 TYPES = {'object': dict, 'array': list, 'string': str, 'boolean': bool, 'null': type(None)}
+
+
+def _https_uri_ok(value: str) -> bool:
+    if not re.fullmatch(r'https://[^\s/@]+(/[^\s]*)?', value):
+        return False
+    try:
+        parsed = urllib.parse.urlsplit(value)
+        if not parsed.hostname:
+            return False
+        port = parsed.port
+    except ValueError:
+        return False
+    if '[' in parsed.netloc or ']' in parsed.netloc:
+        if not re.fullmatch(r'\[[^\[\]]+\](?::[0-9]+)?', parsed.netloc):
+            return False
+    return port is not None or not parsed.netloc.endswith(':')
 
 
 def unsupported_keywords(schema, at='schema'):
@@ -72,7 +89,7 @@ def errors(value, schema, at='$', root=None):
                 dt.date.fromisoformat(value)
             except ValueError:
                 out.append(f'{at}: not an ISO date')
-        if schema.get('format') == 'uri' and not re.fullmatch(r'https://[^\s/@]+(/[^\s]*)?', value):
+        if schema.get('format') == 'uri' and not _https_uri_ok(value):
             out.append(f'{at}: not an https URL without credentials')
     if isinstance(value, (int, float)) and not isinstance(value, bool) and 'minimum' in schema and value < schema['minimum']:
         out.append(f'{at}: below minimum {schema["minimum"]}')
