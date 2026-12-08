@@ -8,6 +8,10 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+from collections.abc import Hashable
+from typing import assert_never
+
+type JsonValue = None | bool | int | float | str | list[JsonValue] | dict[str, JsonValue]
 
 SUPPORTED = {'$schema', '$id', 'title', 'description', 'type', 'properties', 'required',
              'additionalProperties', 'items', 'enum', 'const', 'pattern', 'minLength', 'maxLength',
@@ -42,6 +46,25 @@ def _type_ok(value, expected):
     return isinstance(value, TYPES[expected])
 
 
+def _equality_key(value: JsonValue) -> Hashable:
+    """Preserve JSON types and represented numbers while ignoring object member order."""
+    match value:
+        case None:
+            return ('null',)
+        case bool():
+            return ('boolean', value)
+        case int() | float():
+            return ('number', value)
+        case str():
+            return ('string', value)
+        case list():
+            return ('array', tuple(_equality_key(item) for item in value))
+        case dict():
+            return ('object', frozenset((key, _equality_key(item)) for key, item in value.items()))
+        case unexpected:
+            assert_never(unexpected)
+
+
 def errors(value, schema, at='$', root=None):
     root = root if root is not None else schema
     if '$ref' in schema:
@@ -56,9 +79,9 @@ def errors(value, schema, at='$', root=None):
         options = expected if isinstance(expected, list) else [expected]
         if not any(_type_ok(value, t) for t in options):
             return [f'{at}: expected {"/".join(options)}']
-    if 'const' in schema and value != schema['const']:
+    if 'const' in schema and _equality_key(value) != _equality_key(schema['const']):
         out.append(f'{at}: must equal {schema["const"]!r}')
-    if 'enum' in schema and value not in schema['enum']:
+    if 'enum' in schema and _equality_key(value) not in {_equality_key(item) for item in schema['enum']}:
         out.append(f'{at}: {value!r} is not an allowed value')
     if isinstance(value, str):
         if len(value) < schema.get('minLength', 0):
@@ -80,7 +103,7 @@ def errors(value, schema, at='$', root=None):
         if len(value) < schema.get('minItems', 0):
             out.append(f'{at}: fewer than {schema["minItems"]} items')
         if schema.get('uniqueItems'):
-            seen = [repr(sorted(v.items())) if isinstance(v, dict) else repr(v) for v in value]
+            seen = [_equality_key(item) for item in value]
             if len(seen) != len(set(seen)):
                 out.append(f'{at}: items are not unique')
         if isinstance(schema.get('items'), dict):
