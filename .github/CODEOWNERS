@@ -1,0 +1,9 @@
+# Scoped vocabulary and agent-governance ownership for pick-your-ai-datasets (Refs #103).
+# Enforcement (branch protection / rulesets requiring CODEOWNERS review, and team staffing
+# confirmation per docs/GOVERNANCE.md and .github#18) is configured separately.
+/INDEX.md             @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+/GLOSSARY.md          @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+/ROADMAP.md           @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+/llms.txt             @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+/AGENTS.md            @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+/.github/CODEOWNERS   @Pick-Your-AI/lead-maintainers-datasets-benchmarks
