@@ -7,3 +7,7 @@
 /llms.txt             @Pick-Your-AI/lead-maintainers-datasets-benchmarks
 /AGENTS.md            @Pick-Your-AI/lead-maintainers-datasets-benchmarks
 /.github/CODEOWNERS   @Pick-Your-AI/lead-maintainers-datasets-benchmarks
+
+# Brand-check exceptions need a review from this repository's lead maintainers
+# and the brand kit owners (pick-your-ai-brand-kit decision 0005).
+/.brand-check.yml    @Pick-Your-AI/lead-maintainers-datasets-benchmarks @zabyxc01 @3x3xX3N0N
