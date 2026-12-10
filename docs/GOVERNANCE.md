@@ -1,5 +1,7 @@
 # Governance, roles and decision process
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/charters-and-governance/datasets-governance)
+
 Version 0.1.0, proposed under `DATA-01.04`. Until a decision in
 [`planning/decision-register.json`](../planning/decision-register.json) accepts this page, it
 records a proposal and not established authority.

@@ -1,5 +1,7 @@
 # Roadmap — `pick-your-ai-datasets`
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/roadmaps/datasets)
+
 Local delivery milestones for `Pick-Your-AI/pick-your-ai-datasets`, grounded in [`docs/DELIVERY_PLAN.md`](docs/DELIVERY_PLAN.md), [`planning/release-manifest.json`](planning/release-manifest.json), [`planning/decision-register.json`](planning/decision-register.json), and the vocabulary issues [`#101`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/issues/101)–[`#105`](https://github.com/Pick-Your-AI/pick-your-ai-datasets/issues/105).
 
 | Milestone | Status | Target | Scope & Verification Gate | Cite |
