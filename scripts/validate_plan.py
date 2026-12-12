@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import planlib  # noqa: E402
 import reviewlib  # noqa: E402
 import schemalib  # noqa: E402
+import json_registry  # noqa: E402
 from reviewlib import is_automation_account  # noqa: E402,F401; preserve the existing import API
 
 FILES = {
@@ -36,6 +37,9 @@ ORG_REPOSITORIES = {'Pick-Your-AI/' + name for name in (
     'pick-your-ai-website', 'pick-your-ai-datasets', 'pick-your-ai-android', 'pick-your-ai-apple')}
 
 def load(root: Path):
+    problems = json_registry.validate(root)
+    if problems:
+        return {}, problems
     docs, problems = {}, []
     for path, schema_name in FILES.items():
         try:
