@@ -1,5 +1,7 @@
 # Charter
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/charters-and-governance/datasets-charter)
+
 ## Purpose
 
 Research AI datasets and benchmarks well enough that Pick Your AI can show people the following, each with evidence:

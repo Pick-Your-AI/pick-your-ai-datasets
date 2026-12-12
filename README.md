@@ -53,7 +53,7 @@ This is the **foundation**. The repository, Project, issue hierarchy, governance
 | `catalog/proposals/` | Real dataset and benchmark proposal records (empty until research begins) |
 | `evidence/`, `research/` | Evidence manifests and research notes, as metadata and Markdown only |
 | `examples/` | Explicitly synthetic example records |
-| `templates/` | Proposal and acceptance templates |
+| `templates/` | Proposal and acceptance templates. Branded copies: [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/templates/datasets) |
 | `scripts/` | Validators and the documentation renderer |
 | `tests/` | Regression tests |
 
