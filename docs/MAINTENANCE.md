@@ -26,3 +26,14 @@ repository recovery, and issue/Project reconciliation limits.
 ## Ownership
 
 Workstreams are owned by team roles, not named individuals. Work package DATA-12.06 records the rotation and the criteria for archiving. Team membership changes follow the organization policy.
+
+## Maintenance epic acceptance
+
+When recording [DATA-12](../planning/issues/DATA-12.md) acceptance, link each native child's
+completed acceptance record or authorized deferral. Use the
+[work package template](../templates/work-package-acceptance.md) to capture evidence for each
+criterion. Record deferrals in the [decision register](../planning/decision-register.json).
+
+Link each receiving owner's acknowledgement for any epic-level handoff. If the epic lists
+none, record that in its acceptance evidence. Link the Research lead maintainer review and
+the independent non-author approval covering the latest push.
