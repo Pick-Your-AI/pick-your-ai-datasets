@@ -1,5 +1,7 @@
 # Publication policy
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/datasets-publication-policy)
+
 A record moves through these states: `candidate` → `withheld` or `eligible` → `published`. A record can become `withdrawn` from any state.
 
 ## Gates for `eligible` and `published`
