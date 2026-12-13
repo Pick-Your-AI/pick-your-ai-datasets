@@ -189,3 +189,12 @@ It does not demonstrate disaster recovery from a lost clone, remote backup avail
 issue/comment recovery, native relationship recovery, Project replay, live permissions,
 production behavior or independent human acceptance. Keep #55 open with partial
 `Refs #55` linkage until the prerequisite and required acceptance are resolved.
+
+## Recorded rerun on the published baseline — 2026-12-12 UTC
+
+The drill restored `planning/release-manifest.json` from the published commit
+`2c51aa49e62077900218c9be2066549a0f777b9b`. To repeat this file-only rerun,
+use that commit as `--ref` in the command above and add `--skip-checks`. The
+Git blob and SHA-256 of the restored bytes match the source values in the
+earlier drill. The run used an isolated network namespace and removed its
+disposable clone.
