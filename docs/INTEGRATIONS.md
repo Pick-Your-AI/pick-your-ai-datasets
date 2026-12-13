@@ -1,6 +1,11 @@
 # Integrations
 
-- [Proposed directory consumer specifications (DATA-11.01–04; unaccepted)](../research/consumer/information-architecture.md)
+The DATA-11 directory consumer specifications are proposals awaiting acceptance.
+
+- [Directory information architecture (DATA-11.01)](../research/consumer/information-architecture.md)
+- [Search, filters and faceting (DATA-11.02)](../research/consumer/search.md)
+- [Comparisons, citations and exports (DATA-11.03)](../research/consumer/comparison-export.md)
+- [Accessibility and localization requirements (DATA-11.04)](../research/consumer/accessibility-localization.md)
 
 Every integration is an explicit, versioned handoff with a named artifact, format, owner and review. Each is listed in [DEPENDENCIES.md](DEPENDENCIES.md#cross-repository-handoffs). Nothing here changes another repository; the receiving owners acknowledge each handoff on their own issues.
 
