@@ -18,12 +18,16 @@ class RegistryEntryPointTests(unittest.TestCase):
         for name in ('planning', 'schemas', 'examples', 'catalog'):
             shutil.copytree(ROOT / name, self.root / name)
 
-    def check(self, expected):
-        for entry in ('validate_plan.py', 'validate_catalog.py'):
+    def run_validator(self, entry):
+        return subprocess.run(
+            [sys.executable, str(ROOT / 'scripts' / entry), '--root', str(self.root)],
+            capture_output=True, text=True, timeout=30,
+        )
+
+    def check(self, expected, entries=('validate_plan.py', 'validate_catalog.py')):
+        for entry in entries:
             with self.subTest(entry=entry):
-                run = subprocess.run([sys.executable, str(ROOT / 'scripts' / entry),
-                                      '--root', str(self.root)], capture_output=True,
-                                     text=True, timeout=30)
+                run = self.run_validator(entry)
                 self.assertEqual(run.returncode, 1, run.stderr + run.stdout)
                 report = json.loads(run.stdout)
                 self.assertEqual(report['status'], 'failed')
@@ -55,6 +59,20 @@ class RegistryEntryPointTests(unittest.TestCase):
         schema['properties']['title'] = {'$ref': '#/$defs/synthetic_alias'}
         path.write_text(json.dumps(schema), encoding='utf-8')
         self.check('$.title: must equal')
+
+    def test_catalog_checks_publisher_reference_after_registration_passes(self):
+        relative = 'examples/synthetic-dataset-record.json'
+        missing_source = 'source.synthetic-missing'
+        path = self.root / relative
+        record = json.loads(path.read_text(encoding='utf-8'))
+        record['publisher']['source_id'] = missing_source
+        path.write_text(json.dumps(record), encoding='utf-8')
+
+        registry = self.run_validator('json_registry.py')
+        self.assertEqual(registry.returncode, 0, registry.stderr + registry.stdout)
+        self.assertEqual(json.loads(registry.stdout), {'status': 'passed', 'errors': []})
+        self.check(f'{relative}: publisher cites missing source metadata {missing_source}',
+                   entries=('validate_catalog.py',))
 
 
 if __name__ == '__main__':
