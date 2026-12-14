@@ -36,6 +36,9 @@ Use the correction form. Cite the evidence that supports the correction. Correct
 
 ## Routing decisions
 
+The [governance proposal](docs/GOVERNANCE.md) describes who proposes, reviews and
+approves each type of decision and how the decision register records the outcome.
+
 For an unresolved decision, first read the existing issue, its assignees, relevant
 decision record and related pull requests. Preserve accepted ownership and local
 review, evidence, security and release requirements. Routing identifies a contact;

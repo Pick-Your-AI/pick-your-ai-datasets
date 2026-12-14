@@ -110,6 +110,21 @@
         "https://github.com/Pick-Your-AI/pick-your-ai-datasets/pull/79"
       ],
       "acceptance_requirement": "Consent from the organization owner for the affected repository scope, plus independent non-author review of the exact pull request head. The named specialty lead team avoids a role placeholder while unstaffed under .github#18; no general approval alone substitutes for the owner-role evidence. Record the actual acceptor, date and pull request/review URLs only after those conditions have been evidenced. This corrected gate is part of the response to the P2 role-insufficiency finding; the existence of a past code approval is retained as history but not as completed acceptance."
+    },
+    {
+      "id": "DEC-008",
+      "title": "Clarify the proposed governance process and the adopted vacant-specialty fallback",
+      "rationale": "An automated contributor acting for CompleteDotTech proposes to clarify the existing decision matrix and its review evidence. The organization owner adopted the vacant-specialty fallback in PR 79; DEC-007 remains proposed pending its own acceptance.",
+      "status": "proposed",
+      "proposed_on": "2026-12-14",
+      "proposed_by": "CompleteDotTech",
+      "accepted_on": null,
+      "accepted_by": null,
+      "evidence": [
+        "docs/GOVERNANCE.md",
+        "https://github.com/Pick-Your-AI/pick-your-ai-datasets/pull/79#pullrequestreview-6163277465"
+      ],
+      "acceptance_requirement": "Organization-owner consent for the affected scope and independent non-author human review of the exact pull request head."
     }
   ]
 }
