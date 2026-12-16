@@ -28,8 +28,8 @@ SHARED_BLOCK = (
 
 AGENT_FILES = ('llms.txt', 'AGENTS.md', 'docs/AGENT_INOCULATION.md')
 LINK = re.compile(r'\[[^\]]*\]\(([^)\s]+)\)')
-# Zero-width characters, bidi controls and the Unicode Tag block used for smuggling.
-HIDDEN = re.compile('[​-‏‪-‮⁠-⁤﻿\U000e0000-\U000e007f]')
+# Zero-width characters, bidi embeddings, overrides and isolates, and the Unicode Tag block.
+HIDDEN = re.compile('[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\U000e0000-\U000e007f]')
 
 
 def read(rel: str) -> str:
