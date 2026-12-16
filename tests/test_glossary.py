@@ -1,11 +1,12 @@
 """Keep GLOSSARY.md citations and enumerations exact against the files on this branch.
 
 The glossary cites repository files by line (``path#L10-L20``). Line numbers drift whenever a
-cited file changes. These tests fail when a cited range becomes structurally invalid (out of
-bounds, blank at either end, an unbalanced JSON block, a Markdown section cut short) or no longer
-mentions its term, when a glossary entry omits a value of the schema enum or Project field it
-describes, and when the Section 4 enum summary differs from the schema in either direction. A shift of a line or two inside dense code can still
-pass, so authors keep the line numbers current by hand as well.
+cited file changes. These tests fail when a Cite link lacks an exact line anchor, when a cited
+range becomes structurally invalid (out of bounds, blank at either end, an unbalanced JSON
+block, a Markdown section cut short) or no longer mentions its term, when a glossary entry omits
+a value of the schema enum or Project field it describes, and when the Section 4 enum summary
+differs from the schema in either direction. A shift of a line or two inside dense code can
+still pass, so authors keep the line numbers current by hand as well.
 """
 from __future__ import annotations
 
@@ -98,6 +99,19 @@ def line_citations(text: str) -> list[tuple[str, int, int]]:
             start = int(match.group(1))
             cites.append((path, start, int(match.group(2) or start)))
     return cites
+
+
+def malformed_cites(text: str) -> list[str]:
+    """Links in a Cite field that are not a local file with an exact ``#Lx`` or ``#Lx-Ly`` anchor."""
+    bad = []
+    for target in LINK.findall(text):
+        path, _, anchor = target.partition('#')
+        match = LINE_ANCHOR.match(anchor)
+        if not path or '://' in path or not match:
+            bad.append(target)
+        elif match.group(2) and int(match.group(2)) < int(match.group(1)):
+            bad.append(target)
+    return bad
 
 
 def resolve(schema: dict, node: dict) -> dict:
@@ -235,6 +249,16 @@ class GlossaryEntryTests(unittest.TestCase):
                 self.assertEqual(len(classes), 1, 'each term attaches to exactly one upper class')
                 self.assertIn(classes[0], KNOWN_UPPER)
                 self.assertTrue(line_citations(fields['Cite']), 'each term cites at least one file by line')
+                self.assertEqual([], malformed_cites(fields['Cite']),
+                                 'every Cite link needs an exact #Lx or #Lx-Ly anchor on a local file')
+
+    def test_malformed_cite_is_caught_beside_a_valid_one(self):
+        valid = '[`a.md`](docs/A.md#L3-L5)'
+        for broken in ('docs/B.md', 'docs/B.md#intro', 'docs/B.md#L9-L4', 'docs/B.md#L', 'https://x.test/a#L1'):
+            with self.subTest(broken=broken):
+                cite = f'{valid}, [`b`]({broken})'
+                self.assertIn(('docs/A.md', 3, 5), line_citations(cite))
+                self.assertEqual([broken], malformed_cites(cite))
 
     def test_cross_references_resolve_to_local_entries(self):
         found = entries()
