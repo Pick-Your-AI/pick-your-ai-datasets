@@ -11,7 +11,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`INDEX.md`](INDEX.md) | Repository-local index of vocabulary, schema, planning, and governance files |
 | [`GLOSSARY.md`](GLOSSARY.md) | Draft domain glossary mapping repo terms to `Pick-Your-AI/Knowledge-Base` `upper.*` and `term.*` IDs |
 | [`ROADMAP.md`](ROADMAP.md) | Local delivery milestones `M0`–`M4` grounded in `docs/DELIVERY_PLAN.md`, `planning/decision-register.json`, and `#101`–`#105` |
-| [`llms.txt`](llms.txt) | Curated AI-reader entry point citing pinned Knowledge-Base dictionary, repo boundaries, and `data-quality#9` untrusted-text rules |
+| [`llms.txt`](llms.txt) | Curated AI-reader entry point citing the pinned Knowledge-Base dictionary and Research Builder Contract v1, repo boundaries, the shared `data-quality#9` inoculation block with its record mapping, and the agent entry-point inventory |
 | [`AGENTS.md`](AGENTS.md) | Contributor and agent instructions, evidence-integrity invariants, validation commands, KB links, and inoculation rules |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) | Scoped review ownership for vocabulary/governance files (`@Pick-Your-AI/lead-maintainers-datasets-benchmarks`) |
 | [`README.md`](README.md) | Repository overview, `0.1.0-foundation` status, directory layout, and `validate` commands |
@@ -49,6 +49,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`docs/DISCOVERY_PROTOCOL.md`](docs/DISCOVERY_PROTOCOL.md) | Proposed, unaccepted `DATA-02.01` discovery protocol: separated permissions, source-class method table, per-source review, conditions for any later automated adapter |
 | [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md) | Proposed `DATA-04.01`/`DATA-04.02` identity and version model: stable internal identity, version identity evidence, subsets/configurations/splits, formats and reported sizes |
 | [`docs/RECOVERY.md`](docs/RECOVERY.md) | Partial `DATA-09.04` backup and recovery runbook: repository recovery, dry-run issue/parent/blocker reconciliation, Project field preservation, recorded local drill |
+| [`docs/AGENT_INOCULATION.md`](docs/AGENT_INOCULATION.md) | Shared `data-quality#9` inoculation block, its mapping onto `record_id`, `publication_state`, `reviews[]` and `accessed_on`, the agent entry-point inventory, and adversarial fixture candidates (`#105`) |
 
 ## Planning, Examples, Templates & Staging Directories
 
@@ -97,6 +98,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`tests/test_schema_equality.py`](tests/test_schema_equality.py) | JSON instance equality for `enum`, `const` and `uniqueItems` through validation and the catalog CLI |
 | [`tests/test_source_identity.py`](tests/test_source_identity.py) | Duplicate and distinct `source_id` regressions in disposable roots |
 | [`tests/test_index_freshness.py`](tests/test_index_freshness.py) | Freshness gate for this index: every in-scope file has a row and every row's path exists |
+| [`tests/test_agent_inoculation.py`](tests/test_agent_inoculation.py) | Guards for `#105`: the shared inoculation block in `llms.txt`, `AGENTS.md` and `docs/AGENT_INOCULATION.md`, local links, hidden-text scan, and the Pullfrog `workflow_dispatch`-only trigger |
 
 ## Workflows & GitHub Templates
 
