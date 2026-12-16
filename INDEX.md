@@ -99,6 +99,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`tests/test_source_identity.py`](tests/test_source_identity.py) | Duplicate and distinct `source_id` regressions in disposable roots |
 | [`tests/test_index_freshness.py`](tests/test_index_freshness.py) | Freshness gate for this index: every in-scope file has a row and every row's path exists |
 | [`tests/test_agent_inoculation.py`](tests/test_agent_inoculation.py) | Guards for `#105`: the shared inoculation block in `llms.txt`, `AGENTS.md` and `docs/AGENT_INOCULATION.md`, local links, hidden-text scan, and the Pullfrog `workflow_dispatch`-only trigger |
+| [`tests/test_glossary.py`](tests/test_glossary.py) | Citation and enumeration checks for `GLOSSARY.md`: cited line ranges, term mentions, upper classes, and enum parity with the schema and Project fields |
 
 ## Workflows & GitHub Templates
 
