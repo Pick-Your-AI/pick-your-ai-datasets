@@ -3,8 +3,8 @@
 The glossary cites repository files by line (``path#L10-L20``). Line numbers drift whenever a
 cited file changes. These tests fail when a cited range becomes structurally invalid (out of
 bounds, blank at either end, an unbalanced JSON block, a Markdown section cut short) or no longer
-mentions its term, and when an enumeration written in the glossary disagrees with the schema or
-the Project field options it summarises. A shift of a line or two inside dense code can still
+mentions its term, when a glossary entry omits a value of the schema enum or Project field it
+describes, and when the Section 4 enum summary differs from the schema in either direction. A shift of a line or two inside dense code can still
 pass, so authors keep the line numbers current by hand as well.
 """
 from __future__ import annotations

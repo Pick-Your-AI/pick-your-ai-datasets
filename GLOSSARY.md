@@ -75,7 +75,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher configuration inside one version, recorded in `versions[].configs` as `{config_id, name, source_id}` with an optional nullable `subset_id`, and addressed as `<version_id>#config/<config_id>`. A split's subset must agree with its configuration's stated subset.
 - **Datatype:** `object` (`{config_id, name, source_id, subset_id}`)
-- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L59-L71), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L328-L334), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L678-L701)
+- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L59-L72), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L328-L334), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L678-L701)
 - **Not to confuse with:** `term.dataset.subset`, `term.dataset.split`
 
 #### `term.dataset.split_size`
