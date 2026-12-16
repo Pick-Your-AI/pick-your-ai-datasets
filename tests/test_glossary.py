@@ -1,9 +1,11 @@
 """Keep GLOSSARY.md citations and enumerations exact against the files on this branch.
 
 The glossary cites repository files by line (``path#L10-L20``). Line numbers drift whenever a
-cited file changes, so these tests fail as soon as a citation no longer points at the text it
-describes, and as soon as an enumeration written in the glossary disagrees with the schema or the
-Project field options it summarises.
+cited file changes. These tests fail when a cited range becomes structurally invalid (out of
+bounds, blank at either end, an unbalanced JSON block, a Markdown section cut short) or no longer
+mentions its term, and when an enumeration written in the glossary disagrees with the schema or
+the Project field options it summarises. A shift of a line or two inside dense code can still
+pass, so authors keep the line numbers current by hand as well.
 """
 from __future__ import annotations
 

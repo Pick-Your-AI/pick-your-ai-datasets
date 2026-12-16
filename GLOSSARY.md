@@ -26,7 +26,7 @@ Reused verbatim from `Pick-Your-AI/Knowledge-Base@2927363c509d91bd800086ca124be5
 
 Every concept below is grounded in files on `main`, attached to one `upper.*` class from `dictionary/upper.json`, and keeps labels distinct from existing `dictionary/terms.json` labels (`format`, `size`, `metric`, `model`, `context`, `runtime`, `memory`, `RAM`, `VRAM`, `cost`, `price`, `API`, `backend`).
 
-Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_glossary.py) fails when a cited range drifts away from the text it describes, and when an enumeration below disagrees with [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json) or the Project fields in [`planning/project-backlog.json`](planning/project-backlog.json). Update the line numbers in the same pull request that moves the cited text.
+Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_glossary.py) fails when a cited range falls outside its file, starts or ends on a blank line, cuts a JSON block or a Markdown section short, or no longer mentions its term, and when an enumeration below disagrees with [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json) or the Project fields in [`planning/project-backlog.json`](planning/project-backlog.json). These checks catch most drift, not every small shift, so update the line numbers in the same pull request that moves the cited text.
 
 ### Identity, Entities & Structure
 
@@ -152,7 +152,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 #### `term.dataset.modality`
 - **Label:** `dataset modality` (alt: `modality`)
 - **Upper class:** `upper.Classification`
-- **Definition:** Closed controlled list of data modalities (`Text`, `Code`, `Image`, `Video`, `Speech & Audio`, `Multimodal`, `Time Series`, `Tabular`, `Geospatial`, `Robotics`, `Scientific`, `Graph & Structured`; Project planning adds `Cross-modal` and `Not Applicable`, which records may not use). Multimodal records must also list component modalities.
+- **Definition:** Closed controlled list of data modalities (`Text`, `Code`, `Image`, `Video`, `Speech & Audio`, `Multimodal`, `Time Series`, `Tabular`, `Geospatial`, `Robotics`, `Scientific`, `Graph & Structured`; Project planning adds `Cross-modal` and `Not Applicable`, and records may not use `Not Applicable`). Multimodal records must also list component modalities.
 - **Datatype:** `enum` (array in `dataset-record.schema.json`, checked against `planning/project-backlog.json`)
 - **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L5-L9), [`planning/project-backlog.json`](planning/project-backlog.json#L72-L91), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L84-L86)
 
