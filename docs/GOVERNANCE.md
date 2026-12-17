@@ -75,10 +75,10 @@ to its own decision evidence.
 
 When the organization owner is also the proposer or the pull request author, the owner cannot
 approve that decision and no other account substitutes for the owner. The decision stays
-`proposed`, with this blocker stated in its register entry, until a separate human organization
-owner consents, the Datasets & Benchmarks lead role is staffed and its lead approves, or a later
-governance decision formally adopts a separate non-owner delegation. This blocks `DEC-001`
-through `DEC-005` and `DEC-008`, which `CompleteDotTech` proposed.
+`proposed` until a separate human organization owner consents, the Datasets & Benchmarks lead
+role is staffed and its lead approves, or a later governance decision formally adopts a separate
+non-owner delegation. This blocks `DEC-001` through `DEC-005` and `DEC-008`, which
+`CompleteDotTech` proposed; `DEC-008` also records the blocker in its `acceptance_requirement`.
 
 The [organization's staffing record](https://github.com/Pick-Your-AI/.github/issues/18) documents
 the Datasets & Benchmarks vacancy and interim Research Project administration. The
