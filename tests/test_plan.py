@@ -1,10 +1,13 @@
 """Planning validator regressions. All mutations happen in disposable copies."""
+import contextlib
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -129,6 +132,20 @@ class DependencyTests(PlanTestCase):
         self.mutate(lambda b, by: by['DATA-01.01']['blocked_by'].append('DATA-01'))
         self.assert_rejected('prerequisites link work packages only')
 
+    def test_item_parent_cannot_repeat_as_prerequisite(self):
+        # Even when the parent is invalid, dependency validation must retain
+        # the separate diagnostic; the schema allows a Work Package-shaped ID.
+        self.mutate(lambda b, by: by['DATA-01.02'].update(parent_id='DATA-01.01'))
+        self.assert_rejected('parent must be a Epic')
+        self.assert_rejected('prerequisite duplicates the parent relationship')
+
+    def test_prerequisite_parent_cannot_point_back_to_item(self):
+        # The other direction of the duplicate-parent guard is also reachable
+        # through syntactically valid but structurally invalid source data.
+        self.mutate(lambda b, by: by['DATA-01.01'].update(parent_id='DATA-01.02'))
+        self.assert_rejected('parent must be a Epic')
+        self.assert_rejected('prerequisite duplicates the parent relationship')
+
     def test_later_phase_prerequisite(self):
         self.mutate(lambda b, by: by['DATA-01.01']['blocked_by'].append('DATA-12.05'))
         self.assert_rejected('from a later release phase')
@@ -219,7 +236,35 @@ class GeneratedDocumentTests(PlanTestCase):
 
     def test_unexpected_issue_body_is_detected(self):
         (self.root / 'planning/issues/DATA-99.md').write_text('stray\n', encoding='utf-8')
-        self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 1)
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = render_docs.main(['--root', str(self.root), '--check'])
+        self.assertEqual(code, 1)
+        self.assertIn('planning/issues/DATA-99.md', stderr.getvalue())
+
+    def test_windows_relative_paths_are_normalized_to_posix(self):
+        orig_relative_to = PurePath.relative_to
+
+        def as_windows_rel(path_self, *other, **kwargs):
+            return PureWindowsPath(*orig_relative_to(path_self, *other, **kwargs).parts)
+
+        stdout = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stdout(stdout):
+            self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 0)
+
+        stray = self.root / 'planning/issues/DATA-99.md'
+        stray.write_text('stray\n', encoding='utf-8')
+        stderr = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stderr(stderr):
+            self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 1)
+        self.assertIn('planning/issues/DATA-99.md', stderr.getvalue())
+        self.assertNotIn('planning\\issues\\DATA-99.md', stderr.getvalue())
+
+        stdout = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stdout(stdout):
+            self.assertEqual(render_docs.main(['--root', str(self.root)]), 0)
+        self.assertFalse(stray.exists())
+        self.assertTrue((self.root / 'planning/issues/DATA-01.01.md').exists())
 
 
 if __name__ == '__main__':

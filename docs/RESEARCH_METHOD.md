@@ -1,5 +1,7 @@
 # Research method
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/datasets-method)
+
 ## Evidence levels
 
 | Level | Meaning |
