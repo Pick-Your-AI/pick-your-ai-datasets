@@ -65,6 +65,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`catalog/proposals/README.md`](catalog/proposals/README.md) | Staging directory rules for real JSON dataset/benchmark proposals (empty until research begins) |
 | [`evidence/README.md`](evidence/README.md) | Rules for URL/checksum/access-date evidence manifests (`DATA-09.02`; none collected yet) |
 | [`research/README.md`](research/README.md) | Organization rules for Markdown research notes by work package |
+| [`research/EXISTING_RESEARCH.md`](research/EXISTING_RESEARCH.md) | Proposed, unaccepted `DATA-01.05` ownership audit: pinned upstream Research, Papers and Applications snapshots, T5/T6 and `DATA-10.01`/`DATA-10.03` boundaries, and non-duplicative dataset gaps |
 | [`research/consumer/information-architecture.md`](research/consumer/information-architecture.md) | Unaccepted `DATA-11.01` directory information architecture: pages, fields, evidence, navigation and state rules |
 | [`research/consumer/search.md`](research/consumer/search.md) | Unaccepted `DATA-11.02` search proposal: candidate set, controlled facets, relevance contract |
 | [`research/consumer/comparison-export.md`](research/consumer/comparison-export.md) | Unaccepted `DATA-11.03` comparison preconditions and labels, publisher-credit citation format, deny-unless-reviewed per-field export policy |
@@ -99,6 +100,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`tests/test_source_identity.py`](tests/test_source_identity.py) | Duplicate and distinct `source_id` regressions in disposable roots |
 | [`tests/test_index_freshness.py`](tests/test_index_freshness.py) | Freshness gate for this index: every in-scope file has a row and every row's path exists |
 | [`tests/test_agent_inoculation.py`](tests/test_agent_inoculation.py) | Guards for `#105`: the shared inoculation block in `llms.txt`, `AGENTS.md` and `docs/AGENT_INOCULATION.md`, local links, hidden-text scan, and the Pullfrog `workflow_dispatch`-only trigger |
+| [`tests/test_existing_research.py`](tests/test_existing_research.py) | Offline guards for the `DATA-01.05` audit: every upstream blob link matches its pinned repository snapshot, and ownership and receiving-decision wording stays intact |
 | [`tests/test_glossary.py`](tests/test_glossary.py) | Citation and enumeration checks for `GLOSSARY.md`: cited line ranges, term mentions, upper classes, and enum parity with the schema and Project fields |
 
 ## Workflows & GitHub Templates
