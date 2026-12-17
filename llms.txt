@@ -8,7 +8,7 @@
 - [Domain glossary (`GLOSSARY.md`)](GLOSSARY.md): `draft` dataset, benchmark, provenance, rights, and evidence terms mapped to `upper.*` and `term.*` IDs
 - [Local roadmap (`ROADMAP.md`)](ROADMAP.md): milestones `M0`–`M4` from `0.1.0-foundation` to `Directory Beta`
 - [Dataset record schema (`schemas/dataset-record.schema.json`)](schemas/dataset-record.schema.json): draft `0.1.0` JSON Schema for dataset and benchmark records
-- [Taxonomy (`docs/TAXONOMY.md`)](docs/TAXONOMY.md): controlled vocabularies (`Modality`, `Category`, `Access classification`, `License and rights status`), 6 entity kinds, and 6 relationship predicates
+- [Taxonomy (`docs/TAXONOMY.md`)](docs/TAXONOMY.md): controlled vocabularies (`Modality`, `Category`, `Access classification`, `License and rights status`), proposed term definitions and `task_families`/`domains` record vocabularies (`planning/taxonomy.json`), 6 entity kinds, and 6 relationship predicates
 - [Charter (`docs/charter.md`)](docs/charter.md): scope, cross-repo ownership, and entity-kind inclusion/exclusion rules
 - [Source rights (`docs/SOURCE_RIGHTS.md`)](docs/SOURCE_RIGHTS.md): metadata-only, per-version/per-use rights, consent, and discovery-source boundaries
 - [Publication policy (`docs/PUBLICATION_POLICY.md`)](docs/PUBLICATION_POLICY.md): `candidate` → `withheld`/`eligible` → `published` / `withdrawn` gates

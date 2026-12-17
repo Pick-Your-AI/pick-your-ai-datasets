@@ -164,6 +164,22 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L102-L104), [`planning/project-backlog.json`](planning/project-backlog.json#L92-L106), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L92-L93)
 - **Not to confuse with:** `term.benchmark.suite`
 
+#### `term.dataset.task_family`
+- **Label:** `task family` (alt: `task_families`)
+- **Upper class:** `upper.Classification`
+- **Definition:** Proposed `DATA-01.02` record vocabulary naming what a dataset or benchmark is used to do (`classification`, `regression`, `clustering`, `generation`, `retrieval`, `ranking`, `question-answering`, `translation`, `summarization`, `recognition`, `detection`, `segmentation`, `reasoning`, `planning-control`, `representation-learning`, `unknown`). The array is optional; when present it is nonempty, unique and uses registered terms, and `unknown` must appear alone. Omission means unassessed. Not accepted until a reviewed decision adopts it.
+- **Datatype:** `enum` (array, unique items, checked against `planning/taxonomy.json`)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L26-L32), [`planning/taxonomy.json`](planning/taxonomy.json#L134-L151), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L110), [`scripts/taxonomy.py`](scripts/taxonomy.py#L39-L51)
+- **Not to confuse with:** `term.dataset.category`, `term.dataset.domain`
+
+#### `term.dataset.domain`
+- **Label:** `subject domain` (alt: `domains`)
+- **Upper class:** `upper.Classification`
+- **Definition:** Proposed `DATA-01.02` record vocabulary naming the subject area a dataset or benchmark covers (`general`, `software`, `health`, `science`, `finance`, `law`, `education`, `geospatial`, `industry`, `security`, `unknown`). The array is optional; when present it is nonempty, unique and uses registered terms, and `unknown` must appear alone. Omission means unassessed and is never converted to `general`. Not accepted until a reviewed decision adopts it.
+- **Datatype:** `enum` (array, unique items, checked against `planning/taxonomy.json`)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L26-L32), [`planning/taxonomy.json`](planning/taxonomy.json#L152-L164), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L111), [`scripts/taxonomy.py`](scripts/taxonomy.py#L39-L51)
+- **Not to confuse with:** `term.dataset.category`, `term.dataset.modality`
+
 #### `term.dataset.distribution_format`
 - **Label:** `distribution format` (alt: `formats`)
 - **Upper class:** `upper.Classification`

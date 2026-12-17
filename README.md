@@ -48,7 +48,7 @@ This is the **foundation**. The repository, Project, issue hierarchy, governance
 
 | Path | Contents |
 | --- | --- |
-| `planning/` | Canonical backlog, coverage ledger, decision register, release manifest, issue map and generated issue bodies |
+| `planning/` | Canonical backlog, coverage ledger, decision register, release manifest, issue map, proposed taxonomy and generated issue bodies |
 | `schemas/` | JSON schemas for planning files and draft dataset/benchmark proposal records |
 | `catalog/proposals/` | Real dataset and benchmark proposal records (empty until research begins) |
 | `evidence/`, `research/` | Evidence manifests and research notes, as metadata and Markdown only |
