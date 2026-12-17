@@ -169,7 +169,7 @@ def load_records(root: Path, directory: str):
     problems = schemalib.unsupported_keywords(schema, 'schemas/dataset-record.schema.json')
     records = {}
     for path in sorted((root / directory).glob('*.json')):
-        rel = str(path.relative_to(root))
+        rel = path.relative_to(root).as_posix()
         try:
             data = planlib.load_json(path)
         except (OSError, ValueError) as exc:
@@ -208,7 +208,7 @@ def material_errors(root: Path) -> list[str]:
         for p in sorted((root / d).rglob('*')):
             if not p.is_file():
                 continue
-            rel = str(p.relative_to(root))
+            rel = p.relative_to(root).as_posix()
             suffix = p.suffix.lower()
             if suffix not in ('.json', '.md'):
                 errors.append(f'{rel}: only JSON metadata and Markdown notes are permitted; dataset contents must not be committed')

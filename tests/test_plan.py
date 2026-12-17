@@ -1,10 +1,13 @@
 """Planning validator regressions. All mutations happen in disposable copies."""
+import contextlib
+import io
 import json
 import shutil
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -233,7 +236,35 @@ class GeneratedDocumentTests(PlanTestCase):
 
     def test_unexpected_issue_body_is_detected(self):
         (self.root / 'planning/issues/DATA-99.md').write_text('stray\n', encoding='utf-8')
-        self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 1)
+        stderr = io.StringIO()
+        with contextlib.redirect_stderr(stderr):
+            code = render_docs.main(['--root', str(self.root), '--check'])
+        self.assertEqual(code, 1)
+        self.assertIn('planning/issues/DATA-99.md', stderr.getvalue())
+
+    def test_windows_relative_paths_are_normalized_to_posix(self):
+        orig_relative_to = PurePath.relative_to
+
+        def as_windows_rel(path_self, *other, **kwargs):
+            return PureWindowsPath(*orig_relative_to(path_self, *other, **kwargs).parts)
+
+        stdout = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stdout(stdout):
+            self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 0)
+
+        stray = self.root / 'planning/issues/DATA-99.md'
+        stray.write_text('stray\n', encoding='utf-8')
+        stderr = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stderr(stderr):
+            self.assertEqual(render_docs.main(['--root', str(self.root), '--check']), 1)
+        self.assertIn('planning/issues/DATA-99.md', stderr.getvalue())
+        self.assertNotIn('planning\\issues\\DATA-99.md', stderr.getvalue())
+
+        stdout = io.StringIO()
+        with patch.object(PurePath, 'relative_to', as_windows_rel), contextlib.redirect_stdout(stdout):
+            self.assertEqual(render_docs.main(['--root', str(self.root)]), 0)
+        self.assertFalse(stray.exists())
+        self.assertTrue((self.root / 'planning/issues/DATA-01.01.md').exists())
 
 
 if __name__ == '__main__':

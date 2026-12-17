@@ -6,7 +6,8 @@ import shutil
 import sys
 import tempfile
 import unittest
-from pathlib import Path
+from pathlib import Path, PurePath, PureWindowsPath
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -196,6 +197,25 @@ class MaterialLocationTests(CatalogTestCase):
             with self.subTest(directory=directory):
                 self.nested('stray.json', '{}', directory)
                 self.assert_rejected(f'{directory}/stray.json: JSON outside a validated record location')
+
+    def test_windows_relative_paths_are_normalized_to_posix(self):
+        orig_relative_to = PurePath.relative_to
+
+        def as_windows_rel(path_self, *other, **kwargs):
+            return PureWindowsPath(*orig_relative_to(path_self, *other, **kwargs).parts)
+
+        (self.root / 'catalog/proposals/broken.json').write_text('{not json', encoding='utf-8')
+        self.nested('broken.json', '{not json')
+        with patch.object(PurePath, 'relative_to', as_windows_rel):
+            records, _ = validate_catalog.load_records(self.root, 'examples')
+            self.assertIn('examples/synthetic-dataset-record.json', records)
+            errors = self.errors()
+        self.assertTrue(any(e.startswith('catalog/proposals/broken.json: ') for e in errors), errors)
+        self.assertTrue(
+            any('catalog/proposals/nested/broken.json: JSON outside a validated record location' in e for e in errors),
+            errors,
+        )
+        self.assertFalse(any('\\' in e for e in errors), errors)
 
     def test_controls_are_preserved(self):
         self.put('a.json', self.proposal())
