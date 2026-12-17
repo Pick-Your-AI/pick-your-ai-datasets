@@ -91,7 +91,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Status`
 - **Definition:** Boolean version flag (`unversioned: true` paired with `version_label: null`) marking a reference without a publisher version label or immutable revision; ambiguous by definition and rejected by publication gates.
 - **Datatype:** `boolean`
-- **Cite:** [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L19), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L11), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L97-L104), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L49-L51)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L19), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L11), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L98-L105), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L49-L51)
 - **Not to confuse with:** `term.dataset.version`, `term.dataset.identity_evidence`
 
 #### `term.benchmark.suite`
@@ -128,7 +128,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Identifier`
 - **Definition:** Canonical repository identifier of a dataset or benchmark record matching `(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`; stable when a title changes, unique within each catalog collection, and never reused (see `term.integrity.withdrawal`).
 - **Datatype / Pattern:** `string` (`(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L13), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L55-L59), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L11-L16)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L13), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L56-L60), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L11-L16)
 - **Not to confuse with:** `term.identifier.external_id`
 
 #### `term.identifier.external_id`
@@ -154,14 +154,14 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed controlled list of data modalities (`Text`, `Code`, `Image`, `Video`, `Speech & Audio`, `Multimodal`, `Time Series`, `Tabular`, `Geospatial`, `Robotics`, `Scientific`, `Graph & Structured`; Project planning adds `Cross-modal` and `Not Applicable`, and records may not use `Not Applicable`). Multimodal records must also list component modalities.
 - **Datatype:** `enum` (array in `dataset-record.schema.json`, checked against `planning/project-backlog.json`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L5-L9), [`planning/project-backlog.json`](planning/project-backlog.json#L72-L91), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L84-L86)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L5-L9), [`planning/project-backlog.json`](planning/project-backlog.json#L72-L91), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L85-L87)
 
 #### `term.dataset.category`
 - **Label:** `dataset category` (alt: `category`)
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed controlled purpose category (`Training Corpus`, `Fine-tuning & Instruction`, `Evaluation Benchmark`, `Retrieval & Embedding Corpus`, `Safety & Red-team`, `Synthetic`, `Domain/Specialized`; Project planning adds `Cross-category` and `Not Applicable`, and records may not use `Not Applicable`). Distinct from entity `kind`.
 - **Datatype:** `enum`
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L11-L13), [`planning/project-backlog.json`](planning/project-backlog.json#L92-L106), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L87-L88)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L11-L13), [`planning/project-backlog.json`](planning/project-backlog.json#L92-L106), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L88-L89)
 - **Not to confuse with:** `term.benchmark.suite`
 
 #### `term.dataset.distribution_format`
@@ -177,7 +177,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Sourced directed link between records or versions using one of six predicates (`derived_from`, `subset_of`, `superseded_by`, `translated_from`, `mirrors`, `evaluates_with`), each citing a `source_id`. Lineage predicates (`derived_from`, `subset_of`, `superseded_by`, `translated_from`) must be acyclic.
 - **Datatype:** `object` (`{predicate, object, source_id}`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L43-L45), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L431-L462), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L28), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L155-L163)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L43-L45), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L431-L462), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L29), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L156-L164)
 
 ### Licensing, Access, Consent & Rights
 
@@ -186,7 +186,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Closed controlled classification of how a dataset is accessed (`Open`, `Registration Required`, `Gated/Approval`, `Restricted/Sensitive`, `Commercial/Paid`, `Mixed`, `Not Assessed`; Project adds `Not Applicable`). `Not Assessed` blocks publication.
 - **Datatype:** `enum`
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L15-L17), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L107-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L142-L143)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L15-L17), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L107-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L143-L144)
 - **Not to confuse with:** `term.rights.status`
 
 #### `term.rights.status`
@@ -209,7 +209,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Closed per-use permission outcome (`allowed`, `conditional`, `prohibited`, `unknown`), paired with `conditions[]`, cited `source_id`, and boolean `reviewed`. `conditional` requires non-empty `conditions`; `metadata_display` must be `allowed` or `conditional` and `reviewed: true` before publication, and every recorded permission must be reviewed.
 - **Datatype:** `enum`
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L381-L403), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L113-L119), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L144-L148)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L381-L403), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L114-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L145-L149)
 
 #### `term.license.terms`
 - **Label:** `version license` (alt: `custom license`, `SPDX license`)
@@ -254,7 +254,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Scope`
 - **Definition:** ISO 8601 calendar date (`YYYY-MM-DD`, never in the future) on which a primary source was read (`sources[].accessed_on`) or a coverage denominator was counted (`denominator_counted_on`).
 - **Datatype:** `date` (`YYYY-MM-DD`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L480-L483), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L77-L78), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L480-L483), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L78-L79), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
 
 #### `term.publication.state`
 - **Label:** `publication state`
@@ -269,7 +269,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Activity`
 - **Definition:** Dated, sourced event `{announced_on, source_id, reason}` (citing a `notice` source) paired with `publication_state: "withdrawn"`. The record remains as an immutable tombstone and its `record_id` is never reused.
 - **Datatype:** `object` (`{announced_on, source_id, reason}`)
-- **Cite:** [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md#L11-L13), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L22-L24), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L518-L546), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L126-L133)
+- **Cite:** [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md#L11-L13), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L22-L24), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L518-L546), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L127-L134)
 
 #### `term.coverage.denominator`
 - **Label:** `coverage denominator`
@@ -283,7 +283,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Status`
 - **Definition:** Boolean flag (`synthetic: true`) marking a non-real fixture record. Synthetic records belong strictly in `examples/` or `tests/` and are rejected in `catalog/proposals/`.
 - **Datatype:** `boolean`
-- **Cite:** [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L6), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L67-L69), [`AGENTS.md`](AGENTS.md#L35)
+- **Cite:** [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L6), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L68-L70), [`AGENTS.md`](AGENTS.md#L35)
 
 #### `term.status.unknown`
 - **Label:** `unknown value` (alt: `not assessed`, `not counted`)
@@ -298,7 +298,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed three-value review domain (`rights`, `editorial`, `evidence`) required independently on a record before it can enter `eligible` or `published`.
 - **Datatype:** `enum`
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L552-L559), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L14), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L149-L151)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L552-L559), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L14), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L150-L152)
 
 #### `term.review.outcome`
 - **Label:** `review decision`

@@ -177,6 +177,17 @@ class IdentityModelTests(unittest.TestCase):
 
 
 class IdentityOverflowTests(CatalogTestCase):
+    def test_identity_model_rejects_non_finite_size_values_in_parsed_records(self):
+        record = self.proposal()
+        size = record['versions'][0]['splits'][0]['size']
+        for value in (float('inf'), float('-inf'), float('nan')):
+            for unit in ('hours', 'gigabytes'):
+                with self.subTest(value=value, unit=unit):
+                    size.update(value=value, unit=unit)
+                    self.assertTrue(any('size value must be finite or null' in e
+                                        for e in identity_model.errors(record)),
+                                    identity_model.errors(record))
+
     def test_overflow_json_numeric_token_is_rejected_by_catalog_cli(self):
         for unit in ('hours', 'gigabytes'):
             with self.subTest(unit=unit):
@@ -189,7 +200,10 @@ class IdentityOverflowTests(CatalogTestCase):
                 result = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_catalog.py'),
                                          '--root', str(self.root)], capture_output=True, text=True)
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-                self.assertIn('size value must be finite or null', result.stdout)
+                # The JSON registry parses every registered file strictly, so it rejects the
+                # overflow token before the identity model sees a parsed record.
+                self.assertIn('catalog/proposals/overflow.json: invalid or unreadable JSON '
+                              '(non-finite JSON number)', result.stdout)
                 path.write_text(encoded)
                 result = subprocess.run([sys.executable, str(ROOT / 'scripts/validate_catalog.py'),
                                          '--root', str(self.root)], capture_output=True, text=True)

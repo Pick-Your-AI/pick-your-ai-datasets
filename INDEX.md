@@ -50,6 +50,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md) | Proposed `DATA-04.01`/`DATA-04.02` identity and version model: stable internal identity, version identity evidence, subsets/configurations/splits, formats and reported sizes |
 | [`docs/RECOVERY.md`](docs/RECOVERY.md) | Partial `DATA-09.04` backup and recovery runbook: repository recovery, dry-run issue/parent/blocker reconciliation, Project field preservation, recorded local drill |
 | [`docs/AGENT_INOCULATION.md`](docs/AGENT_INOCULATION.md) | Shared `data-quality#9` inoculation block, its mapping onto `record_id`, `publication_state`, `reviews[]` and `accessed_on`, the agent entry-point inventory, and adversarial fixture candidates (`#105`) |
+| [`docs/METADATA_LAYOUT.md`](docs/METADATA_LAYOUT.md) | Proposed, unaccepted `DATA-09.01` metadata layout: record locations, the explicit JSON registry (every checkout `.json` file mapped to a schema or rejected), and validation and schema-change rules |
 
 ## Planning, Examples, Templates & Staging Directories
 
@@ -85,6 +86,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`scripts/identity_model.py`](scripts/identity_model.py) | Offline `DATA-04.01`/`DATA-04.02` identity checks (`child_identity`, `identity_basis`); never infers entity equivalence |
 | [`scripts/reviewlib.py`](scripts/reviewlib.py) | Review and decision consistency checks (`ReviewEvent`, `DecisionAcceptance`, `is_automation_account`, `record_reviews`, `decision_errors`) |
 | [`scripts/recovery_drill.py`](scripts/recovery_drill.py) | Local recovery drill that restores one tracked file in a disposable clone; never fetches or pushes |
+| [`scripts/json_registry.py`](scripts/json_registry.py) | Fail-closed offline JSON registration and schema checks for checkout `.json` artifacts (`PLAN_SCHEMAS`, strict parsing that rejects duplicate keys and non-finite numbers, symlink and non-regular file rejection); run first by `validate_plan.py` and `validate_catalog.py` |
 | [`tests/test_catalog.py`](tests/test_catalog.py) | Regression tests for identity, versioning, sources, lineage, rights/publication gates, and synthetic-record placement |
 | [`tests/test_plan.py`](tests/test_plan.py) | Regression tests for planning hierarchy, dependency cycles, automation-account checks, and manifest drift |
 | [`tests/test_validator_coverage.py`](tests/test_validator_coverage.py) | Regression tests for coverage denominators, decision register acceptance rules, and schema rejections |
@@ -100,6 +102,8 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`tests/test_index_freshness.py`](tests/test_index_freshness.py) | Freshness gate for this index: every in-scope file has a row and every row's path exists |
 | [`tests/test_agent_inoculation.py`](tests/test_agent_inoculation.py) | Guards for `#105`: the shared inoculation block in `llms.txt`, `AGENTS.md` and `docs/AGENT_INOCULATION.md`, local links, hidden-text scan, and the Pullfrog `workflow_dispatch`-only trigger |
 | [`tests/test_glossary.py`](tests/test_glossary.py) | Citation and enumeration checks for `GLOSSARY.md`: cited line ranges, term mentions, upper classes, and enum parity with the schema and Project fields |
+| [`tests/test_json_registry.py`](tests/test_json_registry.py) | `DATA-09.01` registry regressions in disposable checkout copies: unregistered and case-variant JSON, symlinks, invalid JSON, optional configuration, and local `$ref` evaluation |
+| [`tests/test_json_registry_cli.py`](tests/test_json_registry_cli.py) | Registry regressions through the `validate_plan.py` and `validate_catalog.py` entry points, including semantic catalog checks after registration passes |
 
 ## Workflows & GitHub Templates
 

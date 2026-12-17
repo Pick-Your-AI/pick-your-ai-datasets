@@ -20,6 +20,7 @@ import identity_model  # noqa: E402
 import planlib  # noqa: E402
 import reviewlib  # noqa: E402
 import schemalib  # noqa: E402
+import json_registry  # noqa: E402
 
 PROPOSALS = 'catalog/proposals'
 EXAMPLES = 'examples'
@@ -184,6 +185,9 @@ def load_records(root: Path, directory: str):
 
 def validate(root: Path, publication=False, today=None):
     today = today or dt.date.today()
+    errors = json_registry.validate(root)
+    if errors:
+        return sorted({redact_contacts(error) for error in errors + material_errors(root)}), {}
     errors, stats = [], {}
     for directory, synthetic in ((PROPOSALS, False), (EXAMPLES, True)):
         records, problems = load_records(root, directory)
