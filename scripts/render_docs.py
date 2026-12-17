@@ -116,8 +116,10 @@ def main(argv=None):
         print('ERROR: ' + str(exc), file=sys.stderr)
         return 1
     stale = [p for p, text in files.items() if not (args.root / p).exists() or (args.root / p).read_text(encoding='utf-8') != text]
-    unexpected = sorted(str(p.relative_to(args.root)) for p in (args.root / 'planning/issues').glob('*.md')
-                        if str(p.relative_to(args.root)) not in files)
+    unexpected = sorted(
+        rel for p in (args.root / 'planning/issues').glob('*.md')
+        if (rel := p.relative_to(args.root).as_posix()) not in files
+    )
     if args.check:
         if stale or unexpected:
             print('Generated documentation is stale: ' + ', '.join(stale + unexpected), file=sys.stderr)
@@ -126,7 +128,7 @@ def main(argv=None):
         return 0
     for path, text in files.items():
         (args.root / path).parent.mkdir(parents=True, exist_ok=True)
-        (args.root / path).write_text(text, encoding='utf-8')
+        (args.root / path).write_text(text, encoding='utf-8', newline='\n')
     for path in unexpected:
         (args.root / path).unlink()
     print(f'Rendered {len(files)} files.')

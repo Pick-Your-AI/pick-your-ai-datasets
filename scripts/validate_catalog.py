@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import identity_model  # noqa: E402
 import planlib  # noqa: E402
 import reviewlib  # noqa: E402
 import schemalib  # noqa: E402
@@ -63,6 +64,7 @@ def validate_records(records: dict, today: dt.date, publication: bool, expect_sy
             version_ids[v['version_id']] = rid
     for path, record in records.items():
         rid, p = record['record_id'], path + ': '
+        errors += [p + e for e in identity_model.errors(record, publication)]
         if record['synthetic'] != expect_synthetic:
             errors.append(p + ('synthetic records belong in examples/ or tests/, never catalog/proposals/' if record['synthetic']
                                else 'examples must be explicitly synthetic'))
@@ -168,7 +170,7 @@ def load_records(root: Path, directory: str):
     problems = schemalib.unsupported_keywords(schema, 'schemas/dataset-record.schema.json')
     records = {}
     for path in sorted((root / directory).glob('*.json')):
-        rel = str(path.relative_to(root))
+        rel = path.relative_to(root).as_posix()
         try:
             data = planlib.load_json(path)
         except (OSError, ValueError) as exc:
@@ -210,7 +212,7 @@ def material_errors(root: Path) -> list[str]:
         for p in sorted((root / d).rglob('*')):
             if not p.is_file():
                 continue
-            rel = str(p.relative_to(root))
+            rel = p.relative_to(root).as_posix()
             suffix = p.suffix.lower()
             if suffix not in ('.json', '.md'):
                 errors.append(f'{rel}: only JSON metadata and Markdown notes are permitted; dataset contents must not be committed')
