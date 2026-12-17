@@ -124,7 +124,7 @@
         "docs/GOVERNANCE.md",
         "https://github.com/Pick-Your-AI/pick-your-ai-datasets/pull/79#pullrequestreview-6163277465"
       ],
-      "acceptance_requirement": "Organization-owner consent for the affected scope and independent non-author human review of the exact pull request head."
+      "acceptance_requirement": "Organization-owner consent for the affected scope and independent non-author human review of the exact pull request head. Blocked: CompleteDotTech, the organization owner, is the proposer, so under docs/GOVERNANCE.md the owner cannot approve this decision and no other account substitutes. It stays proposed until a separate human organization owner consents, the Datasets & Benchmarks lead role is staffed and its lead approves, or a later governance decision formally adopts a separate non-owner delegation."
     }
   ]
 }

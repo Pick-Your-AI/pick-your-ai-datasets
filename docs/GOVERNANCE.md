@@ -64,11 +64,21 @@ also apply. This table does not remove a requirement; it names the minimum.
 
 ### Vacant specialties, delegation and placeholders
 
-When the Datasets & Benchmarks lead role is vacant, record the vacancy and obtain both the
-organization owner's explicit consent for the affected decision and independent human review of
-the exact pull request head. The owner acts as the scope approver and must be independent of the
-proposer and PR author. Keep any narrower scope identified by interim Research coverage tied to
-its own decision evidence.
+Until the Datasets & Benchmarks lead role is staffed, its gate is **not** met by "any GitHub
+approver", and it is never silently assigned to a wider team, a placeholder account or an
+automation credential. Record the vacancy and obtain both the organization owner's explicit
+consent for the affected decision and independent human review of the exact pull request head.
+The owner acts as the scope approver without claiming to be a specialist, and must be independent
+of the proposer and PR author. `Research Maintainers` supplies independent evidence review, not
+specialty approval by itself. Keep any narrower scope identified by interim Research coverage tied
+to its own decision evidence.
+
+When the organization owner is also the proposer or the pull request author, the owner cannot
+approve that decision and no other account substitutes for the owner. The decision stays
+`proposed`, with this blocker stated in its register entry, until a separate human organization
+owner consents, the Datasets & Benchmarks lead role is staffed and its lead approves, or a later
+governance decision formally adopts a separate non-owner delegation. This blocks `DEC-001`
+through `DEC-005` and `DEC-008`, which `CompleteDotTech` proposed.
 
 The [organization's staffing record](https://github.com/Pick-Your-AI/.github/issues/18) documents
 the Datasets & Benchmarks vacancy and interim Research Project administration. The
@@ -89,6 +99,10 @@ The `Review required: default branch` ruleset requires one approving review and 
 the most recent push. The offline validator checks that acceptance names an acceptor distinct
 from the proposer after identity normalization and gives a date from the proposal date through
 today. It rejects recognized automation-account names.
+
+Neither check can prove that a human approved: an automation account writing a review through a
+person's credentials looks the same as that person at the API. A green `validate_plan.py` run is
+therefore not proof of human approval.
 
 The maintainer verifies the approval on the latest push, the reviewer's human identity and
 independence from the PR author and proposer, and the approver's authority for the decision.

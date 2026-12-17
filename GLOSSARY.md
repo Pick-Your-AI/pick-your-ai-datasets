@@ -311,7 +311,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Label:** `decision role` (alt: `Proposer`, `Independent reviewer`, `Approver`)
 - **Upper class:** `upper.Role`
 - **Definition:** Functional governance role (`Proposer`, `Independent reviewer`, `Approver`) separate from GitHub access roles (`Contributor`, `Early contributor`, `Maintainer`, `Organization admin`). An `Approver` must be a person (never an automation account) and neither the proposer nor the PR author.
-- **Cite:** [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L19-L24), [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L37-L41), [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L79-L84)
+- **Cite:** [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L22-L27), [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L40-L44), [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L91-L96)
 
 #### `term.work.work_package`
 - **Label:** `work package` (alt: `DATA-NN.NN`)
@@ -325,7 +325,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.WorkItem`
 - **Definition:** Governance decision record in `planning/decision-register.json` with status `proposed`, `accepted`, `superseded`, or `rejected`, `evidence` pointers, and `acceptance_requirement`. Kept in the planning/governance module outside product/dataset checks.
 - **Datatype / Pattern:** `identifier` (`DEC-\d{3}`)
-- **Cite:** [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L107-L128), [`planning/decision-register.json`](planning/decision-register.json#L1-L115)
+- **Cite:** [`docs/GOVERNANCE.md`](docs/GOVERNANCE.md#L113-L134), [`planning/decision-register.json`](planning/decision-register.json#L1-L130)
 
 ---
 
