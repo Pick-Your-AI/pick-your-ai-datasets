@@ -31,8 +31,12 @@ checks the vocabulary itself as well as each record term. No legacy record is
 silently assigned a task or domain. The definitions are original local proposals,
 not imported taxonomies or accepted source facts.
 
-DATA-01.02 still needs accepted scope, independent review, acceptance of these
-conventions and external mappings, and the papers receiving-owner acknowledgement.
+DATA-01.02 still needs its accepted prerequisite (DATA-01.01), qualified
+independent non-author review after the latest push, and acceptance of these
+conventions and external mappings. The outbound Papers handoff listed in
+[DEPENDENCIES.md](DEPENDENCIES.md#cross-repository-handoffs) is informational, not
+an extra acceptance gate for this package; no receiving acknowledgement is
+claimed, and explicit delivery criteria in other packages still apply.
 Language/region code-list adoption needs a permitted source and rights review as
 described below. No decision or cross-repository handoff is marked complete.
 

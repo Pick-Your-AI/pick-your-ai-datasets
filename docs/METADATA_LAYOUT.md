@@ -11,8 +11,8 @@ schema evolution, or substitute for independent dataset research review.
 | --- | --- |
 | `catalog/proposals/<slug>.json` | One dataset or benchmark proposal, matching `schemas/dataset-record.schema.json`; existing candidate, evidence, rights and publication gates still apply. |
 | `examples/<slug>.json` | Explicitly synthetic examples of the same record schema. |
-| `schemas/` | The six explicitly registered schema files listed below; no automatic registration by extension. |
-| `planning/` | The five explicitly registered planning artifacts listed below. |
+| `schemas/` | The seven explicitly registered schema files listed below; no automatic registration by extension. |
+| `planning/` | The six explicitly registered planning artifacts listed below. |
 | `evidence/`, `research/` | Markdown evidence pointers and research notes under the current validators; new JSON requires a reviewed schema and registry change. |
 | `docs/` | Markdown documentation and the exact optional branding manifest below; other JSON requires registration. |
 | `tests/` | Python regression tests; disposable synthetic JSON fixtures are created outside the checkout at test time. Committed JSON fixtures require explicit registration. |
@@ -44,8 +44,9 @@ to one of these registrations.
 | `planning/decision-register.json` | `schemas/planning-decisions.schema.json` |
 | `planning/release-manifest.json` | `schemas/planning-release.schema.json` |
 | `planning/issue-map.json` | `schemas/planning-issue-map.schema.json` |
+| `planning/taxonomy.json` | `schemas/taxonomy.schema.json` |
 | `catalog/proposals/<slug>.json`, `examples/<slug>.json` | `schemas/dataset-record.schema.json` |
-| Each of the six schema files named above | Embedded `@local-schema-subset-v1` structural contract, enforced by `schema_errors`. |
+| Each of the seven schema files named above | Embedded `@local-schema-subset-v1` structural contract, enforced by `schema_errors`. |
 | Optional `paseo.json` | Embedded `@config/paseo.json` schema: worktree setup/teardown command strings or arrays, and named scripts with command strings. |
 | Optional `docs/images/.showcase.json` | Embedded `@config/docs/images/.showcase.json` schema: version 1 CT branding manifest with inputs, output metadata and SHA-256 fields. |
 
@@ -55,7 +56,7 @@ required fields and reject unknown properties; there is no configuration directo
 exemption. Command strings are parsed only as data, never executed. Registration
 does not authorize running Paseo lifecycle commands or generating branding assets.
 
-The five planning files and six schema files are required. Every schema artifact
+The six planning files and seven schema files are required. Every schema artifact
 is checked even when there are no data records using it. The embedded schema
 contract checks keyword names, value types, regular expressions, supported formats
 and local reference resolution before data evaluation. Only the implemented

@@ -30,6 +30,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`schemas/planning-decisions.schema.json`](schemas/planning-decisions.schema.json) | Schema for `planning/decision-register.json` (`DEC-NNN` status lifecycle and independent acceptance fields) |
 | [`schemas/planning-issue-map.schema.json`](schemas/planning-issue-map.schema.json) | Schema for `planning/issue-map.json` mapping stable `DATA-*` IDs to GitHub issue numbers |
 | [`schemas/planning-release.schema.json`](schemas/planning-release.schema.json) | Schema for `planning/release-manifest.json` release baseline metadata and counts |
+| [`schemas/taxonomy.schema.json`](schemas/taxonomy.schema.json) | Schema for `planning/taxonomy.json`: proposed `(field, value)` term definitions and scope notes, plus the `task_families` and `domains` record vocabularies (`status: proposed`) |
 
 ## Core Domain & Governance Documentation
 
@@ -61,6 +62,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`planning/decision-register.json`](planning/decision-register.json) | Decision entries `DEC-001`–`DEC-008` (currently `proposed`) with acceptance requirements and evidence pointers |
 | [`planning/release-manifest.json`](planning/release-manifest.json) | `0.1.0-foundation` baseline (`status: unreleased`, `publishes_records: false`, backlog SHA-256, item counts) |
 | [`planning/issue-map.json`](planning/issue-map.json) | Stable `DATA-*` ID to GitHub issue number mapping (`#1`–`#73`) |
+| [`planning/taxonomy.json`](planning/taxonomy.json) | Proposed `DATA-01.02` vocabulary: a definition and scope note for each of the 96 Project field options, and proposed `task_families` and `domains` record terms; not an acceptance decision |
 | [`planning/issues/DATA.md`](planning/issues/DATA.md) | Generated issue bodies for `DATA`, `DATA-01`–`DATA-12`, and `DATA-01.01`–`DATA-12.06` (`73` files total in `planning/issues/`) |
 | [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json) | Explicitly synthetic (`synthetic: true`) fixture illustrating `dataset-record.schema.json` structure and `size` unit example (`"examples"`) |
 | [`catalog/proposals/README.md`](catalog/proposals/README.md) | Staging directory rules for real JSON dataset/benchmark proposals (empty until research begins) |
@@ -88,6 +90,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`scripts/reviewlib.py`](scripts/reviewlib.py) | Review and decision consistency checks (`ReviewEvent`, `DecisionAcceptance`, `is_automation_account`, `record_reviews`, `decision_errors`) |
 | [`scripts/recovery_drill.py`](scripts/recovery_drill.py) | Local recovery drill that restores one tracked file in a disposable clone; never fetches or pushes |
 | [`scripts/json_registry.py`](scripts/json_registry.py) | Fail-closed offline JSON registration and schema checks for checkout `.json` artifacts (`PLAN_SCHEMAS`, strict parsing that rejects duplicate keys and non-finite numbers, symlink and non-regular file rejection); run first by `validate_plan.py` and `validate_catalog.py` |
+| [`scripts/taxonomy.py`](scripts/taxonomy.py) | `DATA-01.02` vocabulary checks: exact Project-option coverage, nonblank unpadded definitions, and registered `task_families`/`domains` record terms with `unknown` alone |
 | [`tests/test_catalog.py`](tests/test_catalog.py) | Regression tests for identity, versioning, sources, lineage, rights/publication gates, and synthetic-record placement |
 | [`tests/test_plan.py`](tests/test_plan.py) | Regression tests for planning hierarchy, dependency cycles, automation-account checks, and manifest drift |
 | [`tests/test_validator_coverage.py`](tests/test_validator_coverage.py) | Regression tests for coverage denominators, decision register acceptance rules, and schema rejections |
@@ -106,6 +109,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | [`tests/test_glossary.py`](tests/test_glossary.py) | Citation and enumeration checks for `GLOSSARY.md`: cited line ranges, term mentions, upper classes, and enum parity with the schema and Project fields |
 | [`tests/test_json_registry.py`](tests/test_json_registry.py) | `DATA-09.01` registry regressions in disposable checkout copies: unregistered and case-variant JSON, symlinks, invalid JSON, optional configuration, and local `$ref` evaluation |
 | [`tests/test_json_registry_cli.py`](tests/test_json_registry_cli.py) | Registry regressions through the `validate_plan.py` and `validate_catalog.py` entry points, including semantic catalog checks after registration passes |
+| [`tests/test_taxonomy.py`](tests/test_taxonomy.py) | `DATA-01.02` regressions: missing and duplicate terms, invalid definitions, unregistered record tags, `unknown`-alone semantics, and catalog-entrypoint enforcement |
 
 ## Workflows & GitHub Templates
 

@@ -35,7 +35,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher-named, citable collection of examples that is meaningful without reference to any single scoring protocol, identified by `dataset.<slug>` (`kind: "dataset"`). Metadata only; contents are never stored in this repository.
 - **Datatype / Pattern:** `identifier` (`dataset\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L30-L32), [`docs/charter.md`](docs/charter.md#L65-L80), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L20)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L121-L123), [`docs/charter.md`](docs/charter.md#L65-L80), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L20)
 - **Not to confuse with:** `term.benchmark.suite`, `term.dataset.version`, `term.dataset.split`, `term.dataset.subset`
 
 #### `term.dataset.version`
@@ -43,7 +43,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher-labelled state of a dataset (or an immutable host revision when the publisher provides no label), identified by `<record_id>@<version_label>`; the stated marker is copied exactly into `version_label`. Re-hosts of identical content use a `mirrors` relationship rather than a new version.
 - **Datatype / Pattern:** `identifier` (`(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*@[A-Za-z0-9._+-]+`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L33), [`docs/charter.md`](docs/charter.md#L82-L113), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L115-L132)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L124), [`docs/charter.md`](docs/charter.md#L82-L113), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L117-L134)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.unversioned`, `term.dataset.identity_evidence`
 
 #### `term.dataset.identity_evidence`
@@ -51,7 +51,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Evidence`
 - **Definition:** Optional per-version object `{kind, marker, source_id}` (or `null`) that cites where a version marker comes from. `kind` is `publisher_version` or `immutable_host_revision`; the `marker` must equal `version_label`, and the cited source must belong to the version. Explicit `null` records unknown evidence and blocks eligibility and publication; an absent field is `legacy_unclassified`. An `unversioned` reference cannot carry identity evidence.
 - **Datatype:** `object` (`{kind, marker, source_id}`) or `null`
-- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L32-L55), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L311-L320), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L702-L726)
+- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L32-L55), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L313-L322), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L704-L728)
 - **Not to confuse with:** `term.dataset.version`, `term.evidence.source`
 
 #### `term.dataset.split`
@@ -59,7 +59,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A named partition (e.g., `train`, `validation`, `test`) scoped inside exactly one dataset or benchmark version (`split_id` pattern `[a-z0-9][a-z0-9._-]*`), addressed as `<version_id>#split/<split_id>`. A split may name the `subset_id` and `config_id` it belongs to. A partition released as its own standalone citable artifact is a separate `dataset` linked via `subset_of`.
 - **Datatype / Pattern:** `object` (`split_id`, `name`, `size`, optional `subset_id`, `config_id`, `source_id`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L34), [`docs/charter.md`](docs/charter.md#L115-L137), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L185-L272), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L66-L72)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L125), [`docs/charter.md`](docs/charter.md#L115-L137), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L187-L274), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L66-L72)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.subset`, `term.dataset.config`, `term.dataset.relationship`
 
 #### `term.dataset.subset`
@@ -67,7 +67,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher-described selection inside one version, recorded in `versions[].subsets` as `{subset_id, name, source_id}` and addressed as `<version_id>#subset/<subset_id>`. A subset never creates a standalone record; a separately citable artifact gets its own record and a reviewed `subset_of` relationship instead.
 - **Datatype:** `object` (`{subset_id, name, source_id}`)
-- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L57-L72), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L321-L327), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L657-L677)
+- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L57-L72), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L323-L329), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L659-L679)
 - **Not to confuse with:** `term.dataset.split`, `term.dataset.config`, `term.dataset.relationship`
 
 #### `term.dataset.config`
@@ -75,7 +75,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A publisher configuration inside one version, recorded in `versions[].configs` as `{config_id, name, source_id}` with an optional nullable `subset_id`, and addressed as `<version_id>#config/<config_id>`. A split's subset must agree with its configuration's stated subset.
 - **Datatype:** `object` (`{config_id, name, source_id, subset_id}`)
-- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L59-L72), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L328-L334), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L678-L701)
+- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L59-L72), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L330-L336), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L680-L703)
 - **Not to confuse with:** `term.dataset.subset`, `term.dataset.split`
 
 #### `term.dataset.split_size`
@@ -83,7 +83,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Measurement`
 - **Definition:** Reported size `{value, unit}` for a single split, where `value` is a number >= 0 or `null` and `unit` is a controlled token (see Section 4). Count units such as `examples` or `tokens` require whole numbers; duration and storage units accept fractions; decimal and binary storage units stay distinct and are never converted. `other` requires `unit_notes`, and `unknown` requires a `null` value. An unknown size is `null`, never `0`.
 - **Datatype:** `object` (`{value: number|null, unit: enum, unit_notes?: string}`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L198-L254), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L82-L88), [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L20-L21), [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L21)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L200-L256), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L82-L88), [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L20-L21), [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L21)
 - **Not to confuse with:** `term.model.parameters`, `term.status.unknown`
 
 #### `term.dataset.unversioned`
@@ -91,7 +91,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Status`
 - **Definition:** Boolean version flag (`unversioned: true` paired with `version_label: null`) marking a reference without a publisher version label or immutable revision; ambiguous by definition and rejected by publication gates.
 - **Datatype:** `boolean`
-- **Cite:** [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L19), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L11), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L98-L105), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L49-L51)
+- **Cite:** [`docs/RESEARCH_METHOD.md`](docs/RESEARCH_METHOD.md#L19), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L11), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L102-L109), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L49-L51)
 - **Not to confuse with:** `term.dataset.version`, `term.dataset.identity_evidence`
 
 #### `term.benchmark.suite`
@@ -99,21 +99,21 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Artifact`
 - **Definition:** A named evaluation instrument with a described task, a stated scoring or grading protocol, and a citable description (`kind: "benchmark"`, ID `benchmark.<slug>`). Distinct from the `Evaluation Benchmark` category value and from individual runs/scores.
 - **Datatype / Pattern:** `identifier` (`benchmark\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L35), [`docs/charter.md`](docs/charter.md#L139-L155), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L20)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L126), [`docs/charter.md`](docs/charter.md#L139-L155), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L20)
 - **Not to confuse with:** `term.dataset.dataset`, `term.dataset.category`, `term.benchmark.run`, `term.measurement.benchmark_result`
 
 #### `term.benchmark.run`
 - **Label:** `benchmark run`
 - **Upper class:** `upper.Activity`
 - **Definition:** One evaluation event of a specific system on a specific benchmark version under a stated harness and protocol. Owned outside `pick-your-ai-datasets` and referenced only (never stored in catalog records).
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L36-L41), [`docs/charter.md`](docs/charter.md#L157-L174)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L127-L132), [`docs/charter.md`](docs/charter.md#L157-L174)
 - **Not to confuse with:** `term.benchmark.suite`, `term.measurement.benchmark_result`
 
 #### `term.measurement.benchmark_result`
 - **Label:** `benchmark result`
 - **Upper class:** `upper.Measurement`
 - **Definition:** A reported score or measurement attributed to a `benchmark run`, benchmark version, split, metric definition, and evaluated system. Owned by the benchmark or reporting publication and never stored in this repository.
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L37-L41), [`docs/charter.md`](docs/charter.md#L176-L187)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L128-L132), [`docs/charter.md`](docs/charter.md#L176-L187)
 - **Not to confuse with:** `term.benchmark.suite`, `term.benchmark.run`
 
 #### `term.benchmark.comparability`
@@ -128,7 +128,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Identifier`
 - **Definition:** Canonical repository identifier of a dataset or benchmark record matching `(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`; stable when a title changes, unique within each catalog collection, and never reused (see `term.integrity.withdrawal`).
 - **Datatype / Pattern:** `string` (`(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L13), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L56-L60), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L11-L16)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L10-L13), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L59-L63), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L11-L16)
 - **Not to confuse with:** `term.identifier.external_id`
 
 #### `term.identifier.external_id`
@@ -144,7 +144,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Role`
 - **Definition:** The three source-cited roles a named organization or group can hold for a record: `publisher` (the issuer, required), `maintainers` (optional, those stated to maintain it) and `hosts` (optional distribution hosts). Each party is `{name, source_id}`. One party may hold several roles, but a host is never inferred to be the publisher or a maintainer, and a missing optional list means unrecorded, not none.
 - **Datatype:** `object` (`{name, source_id}`)
-- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L27-L30), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L32-L49), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L585-L598), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L621-L638)
+- **Cite:** [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L27-L30), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L32-L49), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L587-L600), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L623-L640)
 - **Not to confuse with:** `term.evidence.source`, `term.identifier.external_id`
 
 ### Classification & Relationships
@@ -154,14 +154,14 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed controlled list of data modalities (`Text`, `Code`, `Image`, `Video`, `Speech & Audio`, `Multimodal`, `Time Series`, `Tabular`, `Geospatial`, `Robotics`, `Scientific`, `Graph & Structured`; Project planning adds `Cross-modal` and `Not Applicable`, and records may not use `Not Applicable`). Multimodal records must also list component modalities.
 - **Datatype:** `enum` (array in `dataset-record.schema.json`, checked against `planning/project-backlog.json`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L5-L9), [`planning/project-backlog.json`](planning/project-backlog.json#L72-L91), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L85-L87)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L96-L100), [`planning/project-backlog.json`](planning/project-backlog.json#L72-L91), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L89-L91)
 
 #### `term.dataset.category`
 - **Label:** `dataset category` (alt: `category`)
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed controlled purpose category (`Training Corpus`, `Fine-tuning & Instruction`, `Evaluation Benchmark`, `Retrieval & Embedding Corpus`, `Safety & Red-team`, `Synthetic`, `Domain/Specialized`; Project planning adds `Cross-category` and `Not Applicable`, and records may not use `Not Applicable`). Distinct from entity `kind`.
 - **Datatype:** `enum`
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L11-L13), [`planning/project-backlog.json`](planning/project-backlog.json#L92-L106), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L88-L89)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L102-L104), [`planning/project-backlog.json`](planning/project-backlog.json#L92-L106), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L92-L93)
 - **Not to confuse with:** `term.benchmark.suite`
 
 #### `term.dataset.distribution_format`
@@ -169,7 +169,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Classification`
 - **Definition:** Controlled lowercase tokens in `versions[].formats` naming the serialization or container formats a version is distributed in (see Section 4). `other` requires `format_notes` that preserve the stated format, and `unknown` cannot be combined with stated formats. Format equality never establishes version or content equality.
 - **Datatype:** `enum` (array, unique items)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L144-L184), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L335-L338), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L76-L80)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L146-L186), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L337-L340), [`docs/IDENTITY_MODEL.md`](docs/IDENTITY_MODEL.md#L76-L80)
 - **Not to confuse with:** `term.model.format`
 
 #### `term.dataset.relationship`
@@ -177,7 +177,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Sourced directed link between records or versions using one of six predicates (`derived_from`, `subset_of`, `superseded_by`, `translated_from`, `mirrors`, `evaluates_with`), each citing a `source_id`. Lineage predicates (`derived_from`, `subset_of`, `superseded_by`, `translated_from`) must be acyclic.
 - **Datatype:** `object` (`{predicate, object, source_id}`)
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L43-L45), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L431-L462), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L29), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L156-L164)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L134-L136), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L433-L464), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L30), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L160-L168)
 
 ### Licensing, Access, Consent & Rights
 
@@ -186,7 +186,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Closed controlled classification of how a dataset is accessed (`Open`, `Registration Required`, `Gated/Approval`, `Restricted/Sensitive`, `Commercial/Paid`, `Mixed`, `Not Assessed`; Project adds `Not Applicable`). `Not Assessed` blocks publication.
 - **Datatype:** `enum`
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L15-L17), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L107-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L143-L144)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L106-L108), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L107-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L147-L148)
 - **Not to confuse with:** `term.rights.status`
 
 #### `term.rights.status`
@@ -194,7 +194,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Status`
 - **Definition:** Closed controlled rights-review disposition (`Not Assessed`, `Under Review`, `Permitted for Metadata Use`, `Conditional`, `Restricted`, `Withdrawn/Disputed`; Project adds `Not Applicable`). `Permitted for Metadata Use` authorizes metadata description only, never training or redistribution.
 - **Datatype:** `enum`
-- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L19-L23), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L121-L133)
+- **Cite:** [`docs/TAXONOMY.md`](docs/TAXONOMY.md#L110-L114), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L12), [`planning/project-backlog.json`](planning/project-backlog.json#L121-L133)
 - **Not to confuse with:** `term.rights.access_classification`, `term.license.terms`, `term.rights.decision`
 
 #### `term.rights.use`
@@ -202,21 +202,21 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Rule`
 - **Definition:** Closed enum of operations governed by per-version permissions: `training`, `evaluation`, `commercial`, `redistribution`, `derivatives`, `metadata_display`.
 - **Datatype:** `enum`
-- **Cite:** [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L6), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L370-L380)
+- **Cite:** [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L6), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L372-L382)
 
 #### `term.rights.decision`
 - **Label:** `rights decision` (alt: `permission decision`)
 - **Upper class:** `upper.Rule`
 - **Definition:** Closed per-use permission outcome (`allowed`, `conditional`, `prohibited`, `unknown`), paired with `conditions[]`, cited `source_id`, and boolean `reviewed`. `conditional` requires non-empty `conditions`; `metadata_display` must be `allowed` or `conditional` and `reviewed: true` before publication, and every recorded permission must be reviewed.
 - **Datatype:** `enum`
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L381-L403), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L114-L120), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L145-L149)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L383-L405), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L118-L124), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L149-L153)
 
 #### `term.license.terms`
 - **Label:** `version license` (alt: `custom license`, `SPDX license`)
 - **Upper class:** `upper.Rule`
 - **Definition:** Per-version license metadata `{spdx, name, source_id}` citing the source of the license text. An SPDX ID is recorded only on an exact license match; custom licenses set `spdx: null` and record the stated name and text source.
 - **Datatype:** `object` (`{spdx: string|null, name: string, source_id: string}`)
-- **Cite:** [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L8), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L273-L302), [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L23)
+- **Cite:** [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L8), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L275-L304), [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L23)
 - **Not to confuse with:** `term.rights.status`, `term.rights.consent`
 
 #### `term.rights.consent`
@@ -233,7 +233,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Evidence`
 - **Definition:** Cited public artifact supporting a claim, identified by `source.<slug>` with credential-free HTTPS `url`, `publisher`, ISO `accessed_on` date, and `role` (`publisher_page`, `dataset_card`, `paper`, `license_text`, `terms_of_use`, `notice`, `host_page`). Distinct from the five discovery source classes (`Academic and preprint`, `Official and government`, `Commercial and vendor`, `Community hubs`, `Specialized domains`).
 - **Datatype:** `object` (`{source_id, url, publisher, accessed_on, role}`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L463-L507), [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L11-L26)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L465-L509), [`docs/SOURCE_RIGHTS.md`](docs/SOURCE_RIGHTS.md#L11-L26)
 
 #### `term.evidence.confidence`
 - **Label:** `evidence confidence`
@@ -254,14 +254,14 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Scope`
 - **Definition:** ISO 8601 calendar date (`YYYY-MM-DD`, never in the future) on which a primary source was read (`sources[].accessed_on`) or a coverage denominator was counted (`denominator_counted_on`).
 - **Datatype:** `date` (`YYYY-MM-DD`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L480-L483), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L78-L79), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L482-L485), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L82-L83), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
 
 #### `term.publication.state`
 - **Label:** `publication state`
 - **Upper class:** `upper.Status`
 - **Definition:** Closed five-state publication lifecycle (`candidate`, `withheld`, `eligible`, `published`, `withdrawn`). Only `eligible` and `published` records may be handed to downstream consumers; `withheld` records cannot be released; `withdrawn` requires an authoritative `notice` source and dated tombstone.
 - **Datatype:** `enum`
-- **Cite:** [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L5), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L7-L20), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L508-L517)
+- **Cite:** [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L5), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L7-L20), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L510-L519)
 - **Not to confuse with:** `term.rights.status`, `term.review.outcome`
 
 #### `term.integrity.withdrawal`
@@ -269,7 +269,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Activity`
 - **Definition:** Dated, sourced event `{announced_on, source_id, reason}` (citing a `notice` source) paired with `publication_state: "withdrawn"`. The record remains as an immutable tombstone and its `record_id` is never reused.
 - **Datatype:** `object` (`{announced_on, source_id, reason}`)
-- **Cite:** [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md#L11-L13), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L22-L24), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L518-L546), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L127-L134)
+- **Cite:** [`docs/MAINTENANCE.md`](docs/MAINTENANCE.md#L11-L13), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L22-L24), [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L520-L548), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L131-L138)
 
 #### `term.coverage.denominator`
 - **Label:** `coverage denominator`
@@ -283,7 +283,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Status`
 - **Definition:** Boolean flag (`synthetic: true`) marking a non-real fixture record. Synthetic records belong strictly in `examples/` or `tests/` and are rejected in `catalog/proposals/`.
 - **Datatype:** `boolean`
-- **Cite:** [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L6), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L68-L70), [`AGENTS.md`](AGENTS.md#L35)
+- **Cite:** [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L6), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L72-L74), [`AGENTS.md`](AGENTS.md#L35)
 
 #### `term.status.unknown`
 - **Label:** `unknown value` (alt: `not assessed`, `not counted`)
@@ -298,14 +298,14 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.Classification`
 - **Definition:** Closed three-value review domain (`rights`, `editorial`, `evidence`) required independently on a record before it can enter `eligible` or `published`.
 - **Datatype:** `enum`
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L552-L559), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L14), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L150-L152)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L554-L561), [`docs/PUBLICATION_POLICY.md`](docs/PUBLICATION_POLICY.md#L14), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L154-L156)
 
 #### `term.review.outcome`
 - **Label:** `review decision`
 - **Upper class:** `upper.Status`
 - **Definition:** Closed two-value outcome (`accepted`, `changes_requested`) on a record review, paired with `reviewer` (must differ from `proposed_by` and must not be an automation account) and `reviewed_on` date.
 - **Datatype:** `enum`
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L564-L570), [`scripts/reviewlib.py`](scripts/reviewlib.py#L40-L68)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L566-L572), [`scripts/reviewlib.py`](scripts/reviewlib.py#L40-L68)
 
 #### `term.role.decision_role`
 - **Label:** `decision role` (alt: `Proposer`, `Independent reviewer`, `Approver`)
