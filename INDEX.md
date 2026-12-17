@@ -57,7 +57,7 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | --- | --- |
 | [`planning/project-backlog.json`](planning/project-backlog.json) | Canonical planning source of truth: 15 Project field option lists (including `Cross-modal`, `Cross-category`, `Not Applicable`), 10 views, and 73 `DATA*` items |
 | [`planning/coverage-matrix.json`](planning/coverage-matrix.json) | 28 coverage rows (`COV-MODALITY-*`, `COV-BENCHMARK-*`, `COV-SOURCE-*`) with `null` denominators until counted |
-| [`planning/decision-register.json`](planning/decision-register.json) | Decision entries `DEC-001`–`DEC-007` (currently `proposed`) with acceptance requirements and evidence pointers |
+| [`planning/decision-register.json`](planning/decision-register.json) | Decision entries `DEC-001`–`DEC-008` (currently `proposed`) with acceptance requirements and evidence pointers |
 | [`planning/release-manifest.json`](planning/release-manifest.json) | `0.1.0-foundation` baseline (`status: unreleased`, `publishes_records: false`, backlog SHA-256, item counts) |
 | [`planning/issue-map.json`](planning/issue-map.json) | Stable `DATA-*` ID to GitHub issue number mapping (`#1`–`#73`) |
 | [`planning/issues/DATA.md`](planning/issues/DATA.md) | Generated issue bodies for `DATA`, `DATA-01`–`DATA-12`, and `DATA-01.01`–`DATA-12.06` (`73` files total in `planning/issues/`) |

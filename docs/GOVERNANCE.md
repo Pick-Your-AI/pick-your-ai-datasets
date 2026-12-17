@@ -6,10 +6,13 @@ Version 0.1.0, proposed under `DATA-01.04`. Until a decision in
 [`planning/decision-register.json`](../planning/decision-register.json) accepts this page, it
 records a proposal and not established authority.
 
+The organization owner separately adopted the
+[vacant-specialty fallback](#vacant-specialties-delegation-and-placeholders).
+
 This page answers three questions: who may do what here, who proposes, reviews and accepts each
 kind of decision, and how a decision is recorded so that it can be checked later. It implements
-the [organization contribution policy](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md)
-at revision `ce32a4f1f7586886da81b421baefeb15974868bb` (2026-10-30) and does not extend it.
+the [organization contribution policy at revision `ce32a4f1f7586886da81b421baefeb15974868bb`](https://github.com/Pick-Your-AI/.github/blob/ce32a4f1f7586886da81b421baefeb15974868bb/CONTRIBUTING.md)
+(2026-10-30).
 
 ## Access roles
 
@@ -38,41 +41,50 @@ merge.
 | --- | --- |
 | Proposer | The person, or the agent acting for a person, who writes the decision, its rationale and its evidence. Recorded in `proposed_by`. |
 | Independent reviewer | Someone other than the proposer or author, with the subject knowledge the decision needs. May comment and may approve a pull request, but does not set `accepted_by`. |
-| Approver | A maintainer for the affected area, recorded in `accepted_by` with `accepted_on`. Must be neither the proposer nor the author of the pull request that carries the change. |
+| Approver | The role named for the decision type below. Record the approver in `accepted_by` with `accepted_on`. The approver must be independent of the proposer and pull request author. |
 
 ## Decision types
 
 Each decision type names its proposer, independent reviewer and approver.
 
-| Decision type | Proposer | Independent reviewer | Approver |
-| --- | --- | --- | --- |
-| Repository charter and scope | Maintainer | Independent research reviewer | Lead maintainer, Datasets & Benchmarks |
-| Taxonomy vocabulary, including entity kinds and relationships | Maintainer | Reviewer for each affected workstream | Lead maintainer, Datasets & Benchmarks |
-| Inclusion and exclusion rules | Maintainer | Independent research reviewer | Lead maintainer, Datasets & Benchmarks |
-| Evidence, rights or publication policy | Maintainer | Independent rights reviewer | Lead maintainer, Datasets & Benchmarks |
-| Record admission, `candidate` to `accepted` | The researcher proposing the record | Rights reviewer and evidence reviewer | Lead maintainer, Datasets & Benchmarks |
-| Record publication | Maintainer | Rights, editorial and evidence reviewers | Lead maintainer, Datasets & Benchmarks |
-| Correction or retraction | Anyone, through the correction form | Independent reviewer of the affected claim | Lead maintainer, Datasets & Benchmarks |
-| This page: governance and process | Maintainer | Independent maintainer | Lead maintainer, Datasets & Benchmarks |
-| Emergency or bypass | Any maintainer | Organization admin | Organization admin |
+| Decision type | Proposer | Independent reviewer | Approver | Approver if specialty is vacant |
+| --- | --- | --- | --- | --- |
+| Repository charter and scope | Maintainer | Independent research reviewer | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Taxonomy vocabulary, including entity kinds and relationships | Maintainer | Reviewer for each affected workstream | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Inclusion and exclusion rules | Maintainer | Independent research reviewer | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Evidence, rights or publication policy | Maintainer | Independent rights reviewer | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Record admission, `candidate` to `accepted` | The researcher proposing the record | Rights reviewer and evidence reviewer | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Record publication | Maintainer | Rights, editorial and evidence reviewers | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Correction or retraction | Anyone, through the correction form | Independent reviewer of the affected claim | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Governance and process | Maintainer | Independent maintainer | Lead maintainer, Datasets & Benchmarks | Organization owner |
+| Emergency or bypass | Any maintainer | Organization admin | Organization admin | Not applicable |
 
 Where a work package names further reviewer roles in its own review requirements, those roles
 also apply. This table does not remove a requirement; it names the minimum.
 
 ### Vacant specialties, delegation and placeholders
 
-Until a specialty lead team is staffed, its gate is **not** satisfied merely by "any GitHub approver."
-Use the organization owner's explicitly recorded approval for the affected scope, with an account
-that is neither the proposer nor the PR author. If an interim shared Research aide narrows the actual
-scope afterward, keep that narrower evidence tied to its actual decision.
+Until the Datasets & Benchmarks lead role is staffed, its gate is **not** met by "any GitHub
+approver", and it is never silently assigned to a wider team, a placeholder account or an
+automation credential. Record the vacancy and obtain both the organization owner's explicit
+consent for the affected decision and independent human review of the exact pull request head.
+The owner acts as the scope approver without claiming to be a specialist, and must be independent
+of the proposer and PR author. `Research Maintainers` supplies independent evidence review, not
+specialty approval by itself. Keep any narrower scope identified by interim Research coverage tied
+to its own decision evidence.
 
-DEC-006 and DEC-007's literal `Lead Maintainers - Datasets & Benchmarks` requirement was too narrow:
-that specialty stage is empty and CompleteDotTech was removed from that team under `.github#18`,
-while remaining the organization owner and repository admin. The earlier acceptance was correctly
-reviewed as a general code PR, but this literal role was not established. I am therefore proposing
-the corrected role-disposition below, with DEC-006 and DEC-007 returned to `proposed` and null
-acceptance fields until the required acceptance is actually evidenced. PR #79 is where that
-reconciliation is reviewed; no silent corrective merge is implied.
+When the organization owner is also the proposer or the pull request author, the owner cannot
+approve that decision and no other account substitutes for the owner. The decision stays
+`proposed` until a separate human organization owner consents, the Datasets & Benchmarks lead
+role is staffed and its lead approves, or a later governance decision formally adopts a separate
+non-owner delegation. This blocks `DEC-001` through `DEC-005` and `DEC-008`, which
+`CompleteDotTech` proposed; `DEC-008` also records the blocker in its `acceptance_requirement`.
+
+The [organization's staffing record](https://github.com/Pick-Your-AI/.github/issues/18) documents
+the Datasets & Benchmarks vacancy and interim Research Project administration. The
+[owner's adoption of the fallback](https://github.com/Pick-Your-AI/pick-your-ai-datasets/pull/79#pullrequestreview-6163277465)
+reserves separate consent for each decision, including `DEC-006` and `DEC-007`. Use the decision
+register to track their status and record the actual approval evidence.
 
 ## Independent review
 
@@ -83,26 +95,20 @@ An approval satisfies the independent-review requirement only when all of the fo
    is analysis, not approval, and cannot satisfy this requirement.
 3. The approval was submitted after the most recent push to the branch.
 
-`AGENTS.md` already states the second rule for contributors: an agent or bot review is analysis,
-not the required approval from someone other than the author. This page makes it binding for the
-decision register as well.
+The `Review required: default branch` ruleset requires one approving review and approval after
+the most recent push. The offline validator checks that acceptance names an acceptor distinct
+from the proposer after identity normalization and gives a date from the proposal date through
+today. It rejects recognized automation-account names.
 
-Where the separated specialty team has too few human members to carry the role, do not silently
-assign that role to a wider team, a placeholder account or an automation credential. Record its
-vacancy and escalate to the organization owner, who supplies the required scope-specific approval
-without pretending to be a specialist. `Research Maintainers` supplies independent evidence review,
-not specialty approval by itself.
+Neither check can prove that a human approved: an automation account writing a review through a
+person's credentials looks the same as that person at the API. A green `validate_plan.py` run is
+therefore not proof of human approval.
 
-Two mechanisms enforce parts of this. The `Review required: default branch` ruleset requires one
-approving review and approval of the most recent push, and only an organization admin can bypass
-it. `python3 scripts/validate_plan.py` rejects a decision that is marked `accepted` while recording
-no acceptor, an acceptor equal to its proposer, a missing acceptance date, or an acceptor that is
-an automation account.
-
-Neither mechanism can verify that a human approved: an automation account writing a review through
-a person's credentials is indistinguishable from the person at the API. Rules 1 and 3 are enforced
-by tooling; rule 2 is enforced at the register for automation accounts and otherwise depends on the
-maintainer merging the change.
+The maintainer verifies the approval on the latest push, the reviewer's human identity and
+independence from the PR author and proposer, and the approver's authority for the decision.
+Apply any additional reviewer requirements in the work package. Under the vacancy fallback,
+`Research Maintainers` may supply independent evidence review and the organization owner supplies
+consent for the affected decision.
 
 ## Decision register
 
