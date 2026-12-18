@@ -45,19 +45,37 @@ PASEO_SCHEMA = obj({
     'scripts': {'type': 'object', 'additionalProperties': obj({'command': TEXT})},
 })
 CHIP = obj({'box': array({'type': 'number'}, 4), 'kind': TEXT, 'source': TEXT, 'text': TEXT})
-IMAGE = obj({'bytes': NATURAL, 'chips': array(CHIP), 'icon_source': TEXT,
+STAGED_DESC = obj({'live_description_sha256': HASH, 'sha256': HASH, 'text': TEXT})
+SHOWCASE_INPUTS = obj({**{k: TEXT for k in ('description', 'language', 'license', 'owner', 'repo',
+                                            'type', 'visibility')},
+                       'icon_sha256': HASH, 'override_sha256': HASH, 'topics': array(TEXT)})
+IMAGE = obj({'bytes': NATURAL, 'chips': array(CHIP), 'fingerprint': HASH, 'icon_source': TEXT,
              'px': array(NATURAL, 2), 'repository_id': NATURAL,
-             'scale': {'type': 'number', 'minimum': 0}, 'sha256': HASH})
+             'scale': {'type': 'number', 'minimum': 0}, 'sha256': HASH,
+             'staged_description': STAGED_DESC},
+            required=['bytes', 'chips', 'icon_source', 'px', 'repository_id', 'scale', 'sha256'])
+CARD = obj({'bytes': NATURAL, 'fingerprint': HASH, 'repository_id': NATURAL, 'sha256': HASH,
+            'staged_description': STAGED_DESC},
+           required=['bytes', 'repository_id', 'sha256'])
+EVIDENCE = obj({
+    'config_sha256': HASH, 'inputs': SHOWCASE_INPUTS, 'missing': array(TEXT),
+    'outputs': {'type': 'object', 'additionalProperties': obj({'sha256': HASH})},
+    'pending_jobs': {'type': 'boolean'}, 'scope': TEXT, 'version': NATURAL,
+})
+PROVENANCE = obj({
+    'fingerprint': HASH, 'first_run_at': TEXT, 'last_changed_at': TEXT, 'last_run_at': TEXT,
+    'publisher': TEXT, 'run_count': NATURAL, 'skill': TEXT, 'skill_url': TEXT,
+    'skill_version': TEXT, 'standard': {'type': 'string', 'const': 'ct-std-v1'},
+    'surfaces': array(TEXT), 'target': obj({'id': TEXT, 'kind': TEXT}),
+})
 SHOWCASE_SCHEMA = obj({
-    'config_sha256': HASH, 'fingerprint': HASH,
-    'inputs': obj({**{k: TEXT for k in ('description', 'language', 'license', 'owner', 'repo',
-                                      'type', 'visibility')},
-                   'icon_sha256': HASH, 'override_sha256': HASH, 'topics': array(TEXT)}),
-    'outputs': obj({'banner.png': IMAGE,
-                    'card.svg': obj({'bytes': NATURAL, 'repository_id': NATURAL, 'sha256': HASH})}),
+    'config_sha256': HASH, 'evidence': EVIDENCE, 'fingerprint': HASH,
+    'inputs': SHOWCASE_INPUTS,
+    'outputs': obj({'banner.png': IMAGE, 'card.svg': CARD}),
+    'provenance': PROVENANCE,
     'schema': {'type': 'integer', 'const': 1}, 'skill_version': TEXT,
     'standard': {'type': 'string', 'const': 'ct-std-v1'},
-})
+}, required=['config_sha256', 'fingerprint', 'inputs', 'outputs', 'schema', 'skill_version', 'standard'])
 # Exact optional configuration paths proposed by pending PRs #76 and #80.
 CONFIG_SCHEMAS = {'paseo.json': PASEO_SCHEMA, 'docs/images/.showcase.json': SHOWCASE_SCHEMA}
 
