@@ -3,7 +3,7 @@
  "evidence": {
   "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
   "inputs": {
-   "description": "Research and planning for an evidence-backed directory of AI datasets and benchmarks: identity, versions, rights, provenance and evaluation integrity.",
+   "description": "Coordinate AI dataset and benchmark directory research: identity, versions, rights, provenance and evaluation integrity.",
    "icon_sha256": "389fff9c0fa4aa72e103125ef3868978c0877b3c7a34c09b47c7cc8131aa866d",
    "language": "Python",
    "license": "MIT",
@@ -25,12 +25,7 @@
    "type": "workspace",
    "visibility": "public"
   },
-  "missing": [
-   "generation:docs/images/banner.png",
-   "generation:docs/images/card.svg",
-   "staged:docs/images/banner.png",
-   "staged:docs/images/card.svg"
-  ],
+  "missing": [],
   "outputs": {
    "README.md": {
     "sha256": "49293e8d05c01230bdd60f1bfa2ee3a4f8b324f1cba8914ca18cd6233b689e22"
@@ -46,9 +41,9 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "8d8dd1024d17443b95fae134f6245f9994487c7fe217229453743f4402386d70",
+ "fingerprint": "d835aa39214e631d027a4c66df3f810624447890fe4a937e09a097288994b350",
  "inputs": {
-  "description": "Research and planning for an evidence-backed directory of AI datasets and benchmarks: identity, versions, rights, provenance and evaluation integrity.",
+  "description": "Coordinate AI dataset and benchmark directory research: identity, versions, rights, provenance and evaluation integrity.",
   "icon_sha256": "389fff9c0fa4aa72e103125ef3868978c0877b3c7a34c09b47c7cc8131aa866d",
   "language": "Python",
   "license": "MIT",
@@ -116,32 +111,22 @@
    ],
    "repository_id": 1431120964,
    "scale": 2,
-   "sha256": "bc59a03d35d292f5d973bba1d558af1ccf3fb8e86f7e6b93363079c0bdef28b9",
-   "staged_description": {
-    "live_description_sha256": "62c443db66d3546599556f132592328c898e748331db527c36baf6511673cc07",
-    "sha256": "65416842111110adcae78254274447eb7fd0428eda81200a8c580fba7603fce9",
-    "text": "Coordinate AI dataset and benchmark directory research: identity, versions, rights, provenance and evaluation integrity."
-   }
+   "sha256": "bc59a03d35d292f5d973bba1d558af1ccf3fb8e86f7e6b93363079c0bdef28b9"
   },
   "card.svg": {
    "bytes": 29035,
    "fingerprint": "d835aa39214e631d027a4c66df3f810624447890fe4a937e09a097288994b350",
    "repository_id": 1431120964,
-   "sha256": "c0b0b3220ad765f3832423621d1f8157c9e2f3658710924cd171043474973b60",
-   "staged_description": {
-    "live_description_sha256": "62c443db66d3546599556f132592328c898e748331db527c36baf6511673cc07",
-    "sha256": "65416842111110adcae78254274447eb7fd0428eda81200a8c580fba7603fce9",
-    "text": "Coordinate AI dataset and benchmark directory research: identity, versions, rights, provenance and evaluation integrity."
-   }
+   "sha256": "c0b0b3220ad765f3832423621d1f8157c9e2f3658710924cd171043474973b60"
   }
  },
  "provenance": {
-  "fingerprint": "8d8dd1024d17443b95fae134f6245f9994487c7fe217229453743f4402386d70",
+  "fingerprint": "d835aa39214e631d027a4c66df3f810624447890fe4a937e09a097288994b350",
   "first_run_at": "2026-12-18T02:06:47Z",
-  "last_changed_at": "2026-12-18T02:08:45Z",
-  "last_run_at": "2026-12-18T02:08:45Z",
+  "last_changed_at": "2026-12-18T20:19:55Z",
+  "last_run_at": "2026-12-18T20:19:55Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 2,
+  "run_count": 3,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",
