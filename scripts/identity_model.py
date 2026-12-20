@@ -69,6 +69,8 @@ def errors(record: dict, publication: bool = False) -> list[str]:
 
     for version in record['versions']:
         vid = version['version_id']
+        if version['version_label'] is not None and not version['version_label'].strip():
+            out.append(f'{vid}: version label must not be blank')
         evidence = version.get('identity_evidence')
         if evidence is not None:
             source(evidence['source_id'], f'{vid} identity evidence', version)
