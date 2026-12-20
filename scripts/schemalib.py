@@ -119,10 +119,13 @@ def errors(value, schema, at='$', root=None):
         if 'pattern' in schema and not re.fullmatch(schema['pattern'], value):
             out.append(f'{at}: does not match {schema["pattern"]}')
         if schema.get('format') == 'date':
+            # fromisoformat also accepts week dates and infers Monday if the day is missing.
             try:
-                dt.date.fromisoformat(value)
+                valid_date = dt.date.fromisoformat(value).isoformat() == value
             except ValueError:
-                out.append(f'{at}: not an ISO date')
+                valid_date = False
+            if not valid_date:
+                out.append(f'{at}: expected a calendar date in YYYY-MM-DD format')
         if schema.get('format') == 'uri' and not _https_uri_ok(value):
             out.append(f'{at}: not an https URL without credentials')
     if isinstance(value, (int, float)) and not isinstance(value, bool) and 'minimum' in schema and value < schema['minimum']:
