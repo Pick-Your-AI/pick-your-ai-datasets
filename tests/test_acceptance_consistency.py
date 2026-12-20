@@ -39,6 +39,23 @@ class RecordAcceptanceTests(CatalogTestCase):
         record['reviews'][0]['reviewed_on'] = (dt.date.today() + dt.timedelta(days=1)).isoformat()
         self.assertEqual(self.publication_result(record).returncode, 1)
 
+    def test_rights_change_request_needs_a_dated_acceptance_to_clear_it(self):
+        record = self.eligible()
+        rights = record['reviews'][0]
+        record['reviews'].extend([
+            dict(rights, decision='changes_requested', reviewed_on='2026-10-24'),
+            dict(rights, reviewer='another-human', reviewed_on='2026-10-26'),
+        ])
+        # Python infers Monday, October 26 for the week alone.
+        for value in ('2026-W44', '2026-W44-1', '20261026'):
+            with self.subTest(value=value):
+                record['reviews'][-1]['reviewed_on'] = value
+                result = self.publication_result(record)
+                self.assertEqual(result.returncode, 1, result.stdout)
+                self.assertIn('reviews[4].reviewed_on', result.stdout)
+        record['reviews'][-1]['reviewed_on'] = '2026-10-26'
+        self.assertEqual(self.publication_result(record).returncode, 0)
+
     def test_latest_change_request_blocks_in_both_history_orders(self):
         for reverse in (False, True):
             with self.subTest(reverse=reverse):
@@ -99,6 +116,12 @@ class DecisionAcceptanceTests(PlanTestCase):
 
     def test_at_prefixed_automation_is_rejected(self):
         self.assertEqual(self.decision_result(accepted_by=' @Review-Agent ').returncode, 1)
+
+    def test_decision_acceptance_requires_a_calendar_date(self):
+        result = self.decision_result(accepted_on='2026-W45')
+        self.assertEqual(result.returncode, 1, result.stdout)
+        self.assertIn('accepted_on', result.stdout)
+        self.assertEqual(self.decision_result(accepted_on='2026-11-04').returncode, 0)
 
     def test_acceptance_before_proposal_is_rejected(self):
         self.assertEqual(self.decision_result(accepted_on='2000-01-01').returncode, 1)
