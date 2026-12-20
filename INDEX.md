@@ -117,6 +117,8 @@ This index maps every file in `Pick-Your-AI/pick-your-ai-datasets` that defines 
 | --- | --- |
 | [`.github/workflows/validate.yml`](.github/workflows/validate.yml) | Required `validate` CI job running `validate_plan.py`, `validate_catalog.py`, `render_docs.py --check`, and `unittest` |
 | [`.github/workflows/pullfrog.yml`](.github/workflows/pullfrog.yml) | Manually dispatched Pullfrog agent workflow (`workflow_dispatch`) |
+| [`.github/workflows/pullfrog-routine.yml`](.github/workflows/pullfrog-routine.yml) | Runs targeted reviews of pull request changes and publishes code findings. |
+| [`.github/workflows/pullfrog-final.yml`](.github/workflows/pullfrog-final.yml) | Runs independent reviews of the merge candidate and reports the final verdict. |
 | [`.github/workflows/brand-check.yml`](.github/workflows/brand-check.yml) | Pick Your AI brand kit check (reusable workflow at `v1`, warn mode) |
 | [`.brand-check.yml`](.brand-check.yml) | Brand-check configuration: full scope, empty `ignore` and `allow` lists |
 | [`.github/showcase.yml`](.github/showcase.yml) | Showcase card metadata: icon path and `key`/`attrs` chips |
