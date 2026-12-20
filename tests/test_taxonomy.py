@@ -108,6 +108,20 @@ class RecordTermTests(CatalogTestCase):
         self.put('unknown-modality.json', record)
         self.assert_rejected('unknown modality')
 
+    def test_multimodal_requires_two_component_modalities(self):
+        for modalities in (['Multimodal'], ['Text', 'Multimodal'], ['Multimodal', 'Text', 'Cross-modal']):
+            with self.subTest(modalities=modalities):
+                record = self.eligible()
+                record['modalities'] = modalities
+                self.put('terms.json', record)
+                self.assert_rejected('Multimodal requires at least two component modalities', publication=True)
+
+    def test_multimodal_with_two_components_passes(self):
+        record = self.eligible()
+        record['modalities'] = ['Image', 'Multimodal', 'Text']
+        self.put('terms.json', record)
+        self.assertEqual(self.errors(publication=True), [])
+
     def test_unknown_category_rejected(self):
         record = self.proposal()
         record['category'] = 'Unregistered category'

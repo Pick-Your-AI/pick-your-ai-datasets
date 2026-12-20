@@ -37,7 +37,7 @@ def validate(taxonomy: dict, backlog: dict) -> list[str]:
 
 
 def record_errors(record: dict, manifest: dict) -> list[str]:
-    """Validate optional, proposed record terms without filling unknown facts."""
+    """Validate record terms without filling unknown facts."""
     errors = []
     for vocabulary in manifest['record_vocabularies']:
         field = vocabulary['field']
@@ -48,4 +48,8 @@ def record_errors(record: dict, manifest: dict) -> list[str]:
                 errors.append(f'unknown {field} term {value}')
         if 'unknown' in values and len(values) != 1:
             errors.append(f'{field}: unknown must appear alone')
+    modalities = set(record.get('modalities', []))
+    components = modalities - {'Multimodal', 'Cross-modal', 'Not Applicable'}
+    if 'Multimodal' in modalities and len(components) < 2:
+        errors.append('Multimodal requires at least two component modalities')
     return errors
