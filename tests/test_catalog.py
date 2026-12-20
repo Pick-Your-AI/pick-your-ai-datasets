@@ -85,6 +85,20 @@ class IdentityTests(CatalogTestCase):
         self.put('a.json', record)
         self.assert_rejected('a version label is required unless the reference is explicitly unversioned')
 
+    def test_blank_version_label_cannot_pass_publication(self):
+        record = self.eligible()
+        for label in (' \t', '\u00a0'):
+            with self.subTest(label=label):
+                record['versions'][0]['version_label'] = label
+                self.put('a.json', record)
+                self.assert_rejected('version label must not be blank', publication=True)
+
+    def test_explicitly_unversioned_candidate_is_valid_for_research(self):
+        record = self.proposal()
+        record['versions'][0].update(version_label=None, unversioned=True)
+        self.put('a.json', record)
+        self.assertEqual(self.errors(), [])
+
     def test_duplicate_version_label_is_ambiguous(self):
         record = self.proposal()
         second = copy.deepcopy(record['versions'][0])
