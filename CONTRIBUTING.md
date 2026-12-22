@@ -12,7 +12,7 @@ The [organization contribution policy](https://github.com/Pick-Your-AI/.github/b
 
 ## Reviews and merging
 
-- Every pull request into `main` needs one approval from someone other than its author.
+- Every pull request into `main` needs approvals from two different reviewers other than the author.
 - An approval must come after the latest push. A push after an approval needs a new approval from someone other than the pusher.
 - The `validate` check must pass.
 - These rules are enforced by repository rulesets. Bot comments, self-review, passing tests and a mergeable status are not approvals.
