@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -39,12 +40,19 @@ def load_json(path: Path):
     """Load UTF-8 JSON, rejecting duplicate keys and non-finite numbers."""
     def bad_constant(value):
         raise ValueError('non-finite JSON number: ' + value)
+
+    def finite_float(value):
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError('non-finite JSON number: ' + value)
+        return number
+
     return json.loads(Path(path).read_text(encoding='utf-8'), object_pairs_hook=_no_duplicate_keys,
-                      parse_constant=bad_constant)
+                      parse_constant=bad_constant, parse_float=finite_float)
 
 
 def canonical_sha256(value) -> str:
-    data = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode('utf-8')
+    data = json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False).encode('utf-8')
     return hashlib.sha256(data).hexdigest()
 
 

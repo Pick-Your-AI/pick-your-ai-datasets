@@ -334,7 +334,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 - **Upper class:** `upper.WorkItem`
 - **Definition:** Repo-internal planning unit (`DATA-NN.NN`) under a `DATA-NN` epic in `planning/project-backlog.json`, carrying checklist tasks (`Tn`) and subtasks (`Sm`). Stable `DATA-*` IDs are independent of GitHub issue numbers (`planning/issue-map.json`) and belong to the planning module, not dataset records.
 - **Datatype / Pattern:** `identifier` (`DATA-\d{2}\.\d{2}`)
-- **Cite:** [`docs/DELIVERY_PLAN.md`](docs/DELIVERY_PLAN.md#L9-L82), [`scripts/planlib.py`](scripts/planlib.py#L18-L24), [`AGENTS.md`](AGENTS.md#L27)
+- **Cite:** [`docs/DELIVERY_PLAN.md`](docs/DELIVERY_PLAN.md#L9-L82), [`scripts/planlib.py`](scripts/planlib.py#L19-L25), [`AGENTS.md`](AGENTS.md#L27)
 
 #### `term.work.decision_register_entry`
 - **Label:** `decision register entry` (alt: `DEC-NNN`)

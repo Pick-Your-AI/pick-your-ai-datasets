@@ -73,6 +73,28 @@ class BaselineTests(PlanTestCase):
             self.assertNotEqual(values['Status'], 'Done')
             self.assertEqual(values['Acceptance Status'], 'Not Started')
 
+    def test_load_json_rejects_non_finite_numbers_and_overflow_floats(self):
+        path = self.root / 'numeric-probe.json'
+        for raw in ('{"x": 1e309}', '{"x": -1e309}', '{"x": NaN}', '{"x": Infinity}', '{"x": -Infinity}'):
+            with self.subTest(raw=raw):
+                path.write_text(raw, encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'non-finite JSON number'):
+                    planlib.load_json(path)
+        for raw, expected in (
+            ('{"x": 0.0}', 0.0),
+            ('{"x": 1e308}', 1e308),
+            ('{"x": -1e308}', -1e308),
+            (f'{{"x": {10**500}}}', 10**500),
+        ):
+            with self.subTest(raw=raw):
+                path.write_text(raw, encoding='utf-8')
+                self.assertEqual(planlib.load_json(path)['x'], expected)
+
+    def test_canonical_sha256_rejects_non_finite_numbers(self):
+        for bad in (float('nan'), float('inf'), float('-inf')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                planlib.canonical_sha256({'x': bad})
+
 
 class HierarchyTests(PlanTestCase):
     def test_duplicate_canonical_id(self):

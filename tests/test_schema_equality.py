@@ -56,6 +56,87 @@ class JsonEqualityTests(unittest.TestCase):
     def test_unique_items_false_allows_duplicates(self):
         self.assertEqual([], schemalib.errors([1, 1.0], {'uniqueItems': False}))
 
+    def test_non_finite_numbers_are_rejected_across_numeric_and_equality_keywords(self):
+        schemas = (
+            {'type': 'number'},
+            {'type': 'integer'},
+            {'type': 'number', 'minimum': 0},
+            {'minimum': 0},
+            {'anyOf': [{'type': 'number', 'minimum': 0}, {'type': 'null'}]},
+            {'const': 1},
+            {'enum': [1, 2]},
+        )
+        for token in ('nan', 'inf', '-inf'):
+            value = float(token)
+            for schema in schemas:
+                with self.subTest(token=token, schema=schema):
+                    self.assertEqual(['$: non-finite number'], schemalib.errors(value, schema))
+            for instance, schema in (
+                (value, {'const': value}),
+                (value, {'enum': [value]}),
+                ({'nested': value}, {'const': {'nested': value}}),
+                ({'nested': value}, {'enum': [{'nested': value}]}),
+            ):
+                with self.subTest(token=token, self_schema=schema):
+                    result = schemalib.errors(instance, schema)
+                    self.assertTrue(
+                        any('non-finite number' in err for err in result),
+                        f'{token} self-match lacked non-finite error: {result}',
+                    )
+            for instance in (
+                [float(token), float(token)],
+                [value],
+                [value, 1, 1],
+                [{'nested': float(token)}, {'nested': float(token)}],
+            ):
+                with self.subTest(token=token, unique_instance=instance):
+                    result = schemalib.errors(instance, {'uniqueItems': True})
+                    self.assertTrue(
+                        any('non-finite number' in err for err in result),
+                        f'{instance!r} lacked non-finite error: {result}',
+                    )
+            with self.subTest(token=token, unvalidated_object=True):
+                self.assertEqual(
+                    ['$.nested: non-finite number'],
+                    schemalib.errors({'nested': value}, {'type': 'object'}),
+                )
+            with self.subTest(token=token, unvalidated_array=True):
+                self.assertEqual(
+                    ['$[0]: non-finite number'],
+                    schemalib.errors([value], {'type': 'array'}),
+                )
+            with self.subTest(token=token, non_finite_minimum=True):
+                self.assertEqual(
+                    ['$: minimum must be a finite number'],
+                    schemalib.errors(5, {'minimum': value}),
+                )
+        for raw in ('1e309', '-1e309'):
+            with self.subTest(overflow=raw):
+                overflow = json.loads(raw)
+                self.assertEqual(
+                    ['$: non-finite number'],
+                    schemalib.errors(overflow, {'type': 'number', 'minimum': 0}),
+                )
+                self.assertEqual(
+                    ['$[0]: non-finite number'],
+                    schemalib.errors([overflow], {'uniqueItems': True}),
+                )
+
+    def test_finite_numbers_and_large_integers_remain_valid(self):
+        for value, schema in (
+            (0, {'type': 'integer', 'minimum': 0}),
+            (10**500, {'type': 'integer', 'minimum': 0}),
+            (10**500, {'type': 'number', 'minimum': 0}),
+            (1e308, {'type': 'number', 'minimum': 0}),
+            (-0.0, {'type': 'number', 'minimum': 0}),
+        ):
+            with self.subTest(value=value, schema=schema):
+                self.assertEqual([], schemalib.errors(value, schema))
+        for bad in (True, False):
+            for expected in ('integer', 'number'):
+                with self.subTest(bad=bad, expected=expected):
+                    self.assertTrue(schemalib.errors(bad, {'type': expected}))
+
 
 class CatalogEqualityTests(CatalogTestCase):
     def test_catalog_cli_enforces_each_equality_keyword_without_rewriting(self):
