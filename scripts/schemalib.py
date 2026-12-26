@@ -7,6 +7,7 @@ than the validator actually is. Remote references are never resolved.
 from __future__ import annotations
 
 import datetime as dt
+import math
 import urllib.parse
 import re
 from collections.abc import Hashable
@@ -55,11 +56,31 @@ def unsupported_keywords(schema, at='schema'):
     return problems
 
 
+def _is_non_finite(value) -> bool:
+    return isinstance(value, float) and not math.isfinite(value)
+
+
+def _non_finite_paths(value, at='$') -> list[str]:
+    if _is_non_finite(value):
+        return [f'{at}: non-finite number']
+    if isinstance(value, list):
+        out = []
+        for n, item in enumerate(value):
+            out += _non_finite_paths(item, f'{at}[{n}]')
+        return out
+    if isinstance(value, dict):
+        out = []
+        for key, item in value.items():
+            out += _non_finite_paths(item, f'{at}.{key}')
+        return out
+    return []
+
+
 def _type_ok(value, expected):
     if expected == 'integer':
         return isinstance(value, int) and not isinstance(value, bool)
     if expected == 'number':
-        return isinstance(value, (int, float)) and not isinstance(value, bool)
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and not _is_non_finite(value)
     return isinstance(value, TYPES[expected])
 
 
@@ -71,6 +92,8 @@ def _equality_key(value: JsonValue) -> Hashable:
         case bool():
             return ('boolean', value)
         case int() | float():
+            if _is_non_finite(value):
+                raise ValueError('non-finite JSON number')
             return ('number', value)
         case str():
             return ('string', value)
@@ -97,6 +120,8 @@ def errors(value, schema, at='$', root=None):
         if not isinstance(target, dict):
             return [f'{at}: unresolved local reference {reference}']
         schema = target
+    if _is_non_finite(value):
+        return [f'{at}: non-finite number']
     out = []
     if 'anyOf' in schema:
         if not any(not errors(value, sub, at, root) for sub in schema['anyOf']):
@@ -107,10 +132,27 @@ def errors(value, schema, at='$', root=None):
         options = expected if isinstance(expected, list) else [expected]
         if not any(_type_ok(value, t) for t in options):
             return [f'{at}: expected {"/".join(options)}']
-    if 'const' in schema and _equality_key(value) != _equality_key(schema['const']):
-        out.append(f'{at}: must equal {schema["const"]!r}')
-    if 'enum' in schema and _equality_key(value) not in {_equality_key(item) for item in schema['enum']}:
-        out.append(f'{at}: {value!r} is not an allowed value')
+    if 'const' in schema:
+        try:
+            same = _equality_key(value) == _equality_key(schema['const'])
+        except ValueError:
+            same = False
+        if not same:
+            out.append(f'{at}: must equal {schema["const"]!r}')
+    if 'enum' in schema:
+        try:
+            key = _equality_key(value)
+        except ValueError:
+            out.append(f'{at}: contains non-finite number')
+        else:
+            allowed = set()
+            for item in schema['enum']:
+                try:
+                    allowed.add(_equality_key(item))
+                except ValueError:
+                    pass
+            if key not in allowed:
+                out.append(f'{at}: {value!r} is not an allowed value')
     if isinstance(value, str):
         if len(value) < schema.get('minLength', 0):
             out.append(f'{at}: shorter than {schema["minLength"]}')
@@ -128,18 +170,30 @@ def errors(value, schema, at='$', root=None):
                 out.append(f'{at}: expected a calendar date in YYYY-MM-DD format')
         if schema.get('format') == 'uri' and not _https_uri_ok(value):
             out.append(f'{at}: not an https URL without credentials')
-    if isinstance(value, (int, float)) and not isinstance(value, bool) and 'minimum' in schema and value < schema['minimum']:
-        out.append(f'{at}: below minimum {schema["minimum"]}')
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and 'minimum' in schema:
+        minimum = schema['minimum']
+        if isinstance(minimum, bool) or not isinstance(minimum, (int, float)) or _is_non_finite(minimum):
+            out.append(f'{at}: minimum must be a finite number')
+        elif value < minimum:
+            out.append(f'{at}: below minimum {minimum}')
     if isinstance(value, list):
         if len(value) < schema.get('minItems', 0):
             out.append(f'{at}: fewer than {schema["minItems"]} items')
         if schema.get('uniqueItems'):
-            seen = [_equality_key(item) for item in value]
+            seen = []
+            for item in value:
+                try:
+                    seen.append(_equality_key(item))
+                except ValueError:
+                    pass
             if len(seen) != len(set(seen)):
                 out.append(f'{at}: items are not unique')
         if isinstance(schema.get('items'), dict):
             for n, item in enumerate(value):
                 out += errors(item, schema['items'], f'{at}[{n}]', root)
+        else:
+            for n, item in enumerate(value):
+                out += _non_finite_paths(item, f'{at}[{n}]')
     if isinstance(value, dict):
         props = schema.get('properties', {})
         for key in schema.get('required', []):
@@ -152,4 +206,6 @@ def errors(value, schema, at='$', root=None):
                 out.append(f'{at}: unexpected property {key}')
             elif isinstance(schema.get('additionalProperties'), dict):
                 out += errors(item, schema['additionalProperties'], f'{at}.{key}', root)
+            else:
+                out += _non_finite_paths(item, f'{at}.{key}')
     return out

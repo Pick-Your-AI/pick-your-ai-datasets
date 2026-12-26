@@ -188,6 +188,31 @@ class IdentityOverflowTests(CatalogTestCase):
                                         for e in identity_model.errors(record)),
                                     identity_model.errors(record))
 
+    def test_identity_model_and_schema_reject_boolean_and_non_finite_size_values(self):
+        schema = json.loads((ROOT / 'schemas/dataset-record.schema.json').read_text(encoding='utf-8'))
+        for value in (True, False):
+            for unit in ('rows', 'examples', 'tokens', 'bytes'):
+                with self.subTest(value=value, unit=unit):
+                    record = self.proposal()
+                    record['versions'][0]['splits'][0]['size'].update(value=value, unit=unit)
+                    self.assertTrue(any('count size units require an integer value' in e
+                                        for e in identity_model.errors(record)),
+                                    identity_model.errors(record))
+                    self.assertTrue(schemalib.errors(record, schema))
+            for unit in ('hours', 'gigabytes'):
+                with self.subTest(value=value, unit=unit):
+                    record = self.proposal()
+                    record['versions'][0]['splits'][0]['size'].update(value=value, unit=unit)
+                    self.assertTrue(any('size value must be a finite number or null' in e
+                                        for e in identity_model.errors(record)),
+                                    identity_model.errors(record))
+                    self.assertTrue(schemalib.errors(record, schema))
+        for value in (float('nan'), float('inf'), float('-inf')):
+            with self.subTest(schema_non_finite=value):
+                record = self.proposal()
+                record['versions'][0]['splits'][0]['size'].update(value=value, unit='hours')
+                self.assertTrue(schemalib.errors(record, schema))
+
     def test_overflow_json_numeric_token_is_rejected_by_catalog_cli(self):
         for unit in ('hours', 'gigabytes'):
             with self.subTest(unit=unit):

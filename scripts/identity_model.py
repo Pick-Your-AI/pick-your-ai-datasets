@@ -119,12 +119,16 @@ def errors(record: dict, publication: bool = False) -> list[str]:
             if 'source_id' in split:
                 source(split['source_id'], child_identity(vid, 'split', split['split_id']), version)
             size = split['size']
-            if isinstance(size['value'], float) and not math.isfinite(size['value']):
+            size_value = size['value']
+            if isinstance(size_value, float) and not math.isfinite(size_value):
                 out.append(f'{vid}: size value must be finite or null')
+            elif size_value is not None and (isinstance(size_value, bool) or not isinstance(size_value, (int, float))):
+                out.append(f'{vid}: size value must be a finite number or null')
             if size['unit'] == 'other' and not size.get('unit_notes', '').strip():
                 out.append(f'{vid}: other size unit requires unit_notes with the stated unit')
-            if size['unit'] == 'unknown' and size['value'] is not None:
+            if size['unit'] == 'unknown' and size_value is not None:
                 out.append(f'{vid}: unknown size unit requires a null value')
-            if size['unit'] in COUNT_UNITS and size['value'] is not None and not isinstance(size['value'], int):
+            if size['unit'] in COUNT_UNITS and size_value is not None and (
+                    isinstance(size_value, bool) or not isinstance(size_value, int)):
                 out.append(f'{vid}: count size units require an integer value')
     return out
