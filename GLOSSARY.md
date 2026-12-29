@@ -268,9 +268,9 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 #### `term.time.checked_at`
 - **Label:** `access date` (alt: `accessed_on`)
 - **Upper class:** `upper.Scope`
-- **Definition:** ISO 8601 calendar date (`YYYY-MM-DD`, never in the future) on which a primary source was read (`sources[].accessed_on`) or a coverage denominator was counted (`denominator_counted_on`).
+- **Definition:** ISO 8601 calendar date (`YYYY-MM-DD`) on which a primary source was read (`sources[].accessed_on`) or a coverage denominator was counted (`denominator_counted_on`). `validate_catalog.py` rejects future source access dates; `validate_plan.py` requires a counted denominator to have a source and count date, without applying a future-date check.
 - **Datatype:** `date` (`YYYY-MM-DD`)
-- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L482-L485), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L82-L83), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
+- **Cite:** [`schemas/dataset-record.schema.json`](schemas/dataset-record.schema.json#L482-L485), [`scripts/validate_catalog.py`](scripts/validate_catalog.py#L82-L83), [`scripts/validate_plan.py`](scripts/validate_plan.py#L169-L170), [`planning/coverage-matrix.json`](planning/coverage-matrix.json#L16)
 
 #### `term.publication.state`
 - **Label:** `publication state`
@@ -367,7 +367,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 
 ## 4. Enumerations & Units Summary
 
-- **Dates:** ISO 8601 `YYYY-MM-DD` (`released_on`, `accessed_on`, `announced_on`, `reviewed_on`, `proposed_on`, `accepted_on`). Future dates are rejected by `validate_catalog.py`.
+- **Dates:** ISO 8601 `YYYY-MM-DD` (`released_on`, `accessed_on`, `announced_on`, `reviewed_on`, `proposed_on`, `accepted_on`). `validate_catalog.py` rejects future `sources[].accessed_on` and `versions[].released_on`, but does not validate withdrawal `announced_on` or planning `proposed_on`/`accepted_on`. `reviewlib` rejects future `reviews[].reviewed_on` and future `accepted_on` (and `accepted_on` before `proposed_on`); it does not reject `proposed_on` solely for being in the future.
 - **Split size units:** a controlled `unit` in schema `0.1.0` (e.g., `"examples"` in [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L20)). Counts require whole numbers; durations and storage units accept fractions. Unknown size is `null`, never `0`.
 - **ID patterns (`schemas/dataset-record.schema.json`):**
   - `record_id`: `(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`

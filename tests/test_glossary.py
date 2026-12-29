@@ -288,6 +288,27 @@ class GlossaryEntryTests(unittest.TestCase):
 
 
 class GlossarySummaryTests(unittest.TestCase):
+    def test_date_validation_summary_matches_validator_boundaries(self):
+        dates = next(line for line in section('Enumerations') if line.startswith('- **Dates:**'))
+        self.assertIn('`accessed_on`', dates)
+        self.assertIn('`released_on`', dates)
+        self.assertIn('`reviewed_on`', dates)
+        self.assertIn('`validate_catalog.py`', dates)
+        self.assertIn('`reviewlib`', dates)
+        self.assertNotIn('Future dates are rejected by `validate_catalog.py`.', dates)
+        self.assertIn('does not validate withdrawal `announced_on`', dates)
+        self.assertIn('or planning `proposed_on`/`accepted_on`', dates)
+        self.assertIn('future `accepted_on`', dates)
+        self.assertIn('does not reject `proposed_on` solely for being in the future', dates)
+
+    def test_access_date_entry_does_not_apply_future_rule_to_denominator_date(self):
+        definition = entries()['term.time.checked_at']['Definition']
+        self.assertIn('`sources[].accessed_on`', definition)
+        self.assertIn('`denominator_counted_on`', definition)
+        self.assertNotIn('never in the future', definition)
+        self.assertIn('to have a source and count date', definition)
+        self.assertIn('`scripts/validate_plan.py`', entries()['term.time.checked_at']['Cite'])
+
     def test_closed_enum_summary_matches_schema(self):
         summary = [line for line in section('Enumerations') if re.match(r'^  - `[^`]+`: `', line)]
         checked = 0
