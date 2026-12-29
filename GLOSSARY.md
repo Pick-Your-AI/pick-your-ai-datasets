@@ -367,7 +367,7 @@ Every `Cite` link points at exact lines. [`tests/test_glossary.py`](tests/test_g
 
 ## 4. Enumerations & Units Summary
 
-- **Dates:** ISO 8601 `YYYY-MM-DD` (`released_on`, `accessed_on`, `announced_on`, `reviewed_on`, `proposed_on`, `accepted_on`). `validate_catalog.py` rejects future `sources[].accessed_on` and `versions[].released_on`, but does not validate withdrawal `announced_on` or planning `proposed_on`/`accepted_on`. `reviewlib` rejects future `reviews[].reviewed_on` and future `accepted_on` (and `accepted_on` before `proposed_on`); it does not reject `proposed_on` solely for being in the future.
+- **Dates:** ISO 8601 `YYYY-MM-DD` (`released_on`, `accessed_on`, `announced_on`, `reviewed_on`, `proposed_on`, `accepted_on`). Catalog validation runs `json_registry.validate`, which checks the schema date format of withdrawal `announced_on` and planning `proposed_on`/`accepted_on`. `validate_catalog.py` directly rejects future `sources[].accessed_on` and `versions[].released_on`. During catalog validation, `reviewlib` rejects future `reviews[].reviewed_on`. During planning validation, it rejects future `accepted_on` and `accepted_on` before `proposed_on`. It does not reject `proposed_on` solely for being in the future.
 - **Split size units:** a controlled `unit` in schema `0.1.0` (e.g., `"examples"` in [`examples/synthetic-dataset-record.json`](examples/synthetic-dataset-record.json#L20)). Counts require whole numbers; durations and storage units accept fractions. Unknown size is `null`, never `0`.
 - **ID patterns (`schemas/dataset-record.schema.json`):**
   - `record_id`: `(dataset|benchmark)\.[a-z0-9][a-z0-9._-]*`

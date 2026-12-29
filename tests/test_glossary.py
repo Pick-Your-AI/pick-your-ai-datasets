@@ -296,8 +296,15 @@ class GlossarySummaryTests(unittest.TestCase):
         self.assertIn('`validate_catalog.py`', dates)
         self.assertIn('`reviewlib`', dates)
         self.assertNotIn('Future dates are rejected by `validate_catalog.py`.', dates)
-        self.assertIn('does not validate withdrawal `announced_on`', dates)
-        self.assertIn('or planning `proposed_on`/`accepted_on`', dates)
+        self.assertIn(
+            'Catalog validation runs `json_registry.validate`, which checks the schema date format of '
+            'withdrawal `announced_on` and planning `proposed_on`/`accepted_on`',
+            dates,
+        )
+        self.assertIn(
+            '`validate_catalog.py` directly rejects future `sources[].accessed_on` and `versions[].released_on`',
+            dates,
+        )
         self.assertIn('future `accepted_on`', dates)
         self.assertIn('does not reject `proposed_on` solely for being in the future', dates)
 
