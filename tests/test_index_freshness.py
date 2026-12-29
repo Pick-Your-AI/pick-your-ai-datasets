@@ -15,11 +15,14 @@ SCOPE = (
     'scripts/*.py', 'tests/*.py', 'templates/*',
     'research/**/*.md', 'catalog/**/*.md', 'evidence/*.md', 'assets/*.md',
 )
-LINK = re.compile(r'\]\((?![a-z][a-z0-9+.-]*:)([^)#\s]+)(?:#[^)]*)?\)')
+ROW_LINK = re.compile(
+    r'^\s*\|\s*\[`[^`]+`\]\((?![a-z][a-z0-9+.-]*:)([^)#\s]+)(?:#[^)]*)?\)',
+    re.M,
+)
 
 
 def indexed_paths(root: Path) -> list[str]:
-    return LINK.findall((root / 'INDEX.md').read_text(encoding='utf-8'))
+    return ROW_LINK.findall((root / 'INDEX.md').read_text(encoding='utf-8'))
 
 
 def scoped_files(root: Path) -> set[str]:
@@ -39,6 +42,11 @@ def dangling_rows(root: Path) -> list[str]:
     return sorted({path for path in indexed_paths(root) if not (root / path).is_file()})
 
 
+def duplicate_rows(root: Path) -> list[str]:
+    paths = indexed_paths(root)
+    return sorted({path for path in paths if paths.count(path) > 1})
+
+
 class IndexFreshnessTests(unittest.TestCase):
     def test_every_scoped_file_has_an_index_row(self):
         self.assertEqual([], missing_rows(ROOT), 'add a row to INDEX.md for each listed file')
@@ -47,9 +55,7 @@ class IndexFreshnessTests(unittest.TestCase):
         self.assertEqual([], dangling_rows(ROOT), 'remove or fix INDEX.md rows for these paths')
 
     def test_each_path_has_one_row(self):
-        text = (ROOT / 'INDEX.md').read_text(encoding='utf-8')
-        firsts = re.findall(r'^\| \[`[^`]+`\]\(([^)#\s]+)\)', text, re.M)
-        self.assertEqual([], sorted({path for path in firsts if firsts.count(path) > 1}))
+        self.assertEqual([], duplicate_rows(ROOT))
 
     def test_gate_detects_unindexed_and_stale_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -66,6 +72,56 @@ class IndexFreshnessTests(unittest.TestCase):
             )
             self.assertEqual(['docs/NEW.md'], missing_rows(root))
             self.assertEqual(['docs/GONE.md'], dangling_rows(root))
+
+    def test_description_only_link_does_not_satisfy_scoped_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'docs' / 'NEW.md').write_text('# new\n', encoding='utf-8')
+            (root / 'README.md').write_text('# readme\n', encoding='utf-8')
+            (root / 'INDEX.md').write_text(
+                '| [`INDEX.md`](INDEX.md) | index |\n'
+                '| [`README.md`](README.md) | [new file](docs/NEW.md) |\n',
+                encoding='utf-8',
+            )
+            self.assertEqual(['docs/NEW.md'], missing_rows(root))
+
+    def test_prose_only_link_does_not_satisfy_scoped_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'docs' / 'NEW.md').write_text('# new\n', encoding='utf-8')
+            (root / 'INDEX.md').write_text(
+                '| [`INDEX.md`](INDEX.md) | index |\n'
+                'See [new file](docs/NEW.md) for details.\n',
+                encoding='utf-8',
+            )
+            self.assertEqual(['docs/NEW.md'], missing_rows(root))
+
+    def test_proper_row_satisfies_scoped_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'docs' / 'NEW.md').write_text('# new\n', encoding='utf-8')
+            (root / 'INDEX.md').write_text(
+                '| [`INDEX.md`](INDEX.md) | index |\n'
+                '| [`docs/NEW.md`](docs/NEW.md#section) | entry |\n',
+                encoding='utf-8',
+            )
+            self.assertEqual([], missing_rows(root))
+            self.assertEqual([], dangling_rows(root))
+
+    def test_duplicate_first_column_rows_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'docs').mkdir()
+            (root / 'docs' / 'KEPT.md').write_text('# kept\n', encoding='utf-8')
+            (root / 'INDEX.md').write_text(
+                '| [`docs/KEPT.md`](docs/KEPT.md) | first |\n'
+                '| [`docs/KEPT.md`](docs/KEPT.md#section) | second |\n',
+                encoding='utf-8',
+            )
+            self.assertEqual(['docs/KEPT.md'], duplicate_rows(root))
 
 
 if __name__ == '__main__':
